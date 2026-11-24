@@ -1479,6 +1479,8 @@ MonoBehaviour:
   GroundLayer:
     serializedVersion: 2
     m_Bits: 64
+  isDashing: 0
+  dashMultiplier: 3
   DEBUGTESTFLAG: 1
 --- !u!136 &849472345
 CapsuleCollider:
