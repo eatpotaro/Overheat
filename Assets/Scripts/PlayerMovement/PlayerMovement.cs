@@ -18,9 +18,9 @@ public class PlayerMovement : MonoBehaviour
     [Header("Running")]
     private InputAction moveInput;
     private Vector2 moveValue;
-    public float maxSpeed;
-    public float decelFactor;
-    public float Speed;
+    private float maxSpeed = 20f;
+    private float Speed = 25f;
+    private float decelFactor = 7f;
     public Rigidbody PlayerRB;
     public Transform PlayerCam;
 
@@ -28,10 +28,14 @@ public class PlayerMovement : MonoBehaviour
     private InputAction jumpAction;
     private bool isReadyJump;
     private bool isGrounded;
-    public float jumpForce;
+    private float jumpForce = 750f;
     public Transform GroundedCastPos;
     public LayerMask GroundLayer;
-    public const float GROUND_SPHERE_RANGE = 0.25f;
+    public const float GROUND_SPHERE_RANGE = 0.27f;
+
+    [Header("Slide")]
+    private InputAction slideAction;
+    private bool isSliding;
 
     [Header("DEBUG")]
     public bool DEBUGTESTFLAG;
@@ -42,8 +46,13 @@ public class PlayerMovement : MonoBehaviour
         //assign inputs
         moveInput = InputSystem.actions.FindAction("Move");
         jumpAction = InputSystem.actions.FindAction("Jump");
+        slideAction = InputSystem.actions.FindAction("Slide");
+        
         jumpAction.started += StartJump;
         jumpAction.canceled += EndJump;
+
+        slideAction.started += StartSlide;
+        slideAction.canceled += EndSlide;
     }
 
     // Update is called once per frame
@@ -67,6 +76,12 @@ public class PlayerMovement : MonoBehaviour
         if(state == MoveState.Nothing)
         {
             PlayerRB.AddForce(-playerVel * decelFactor);
+            return;
+        }
+
+        //if state is sliding, dont change speed
+        if(state == MoveState.Sliding)
+        {
             return;
         }
 
@@ -109,20 +124,32 @@ public class PlayerMovement : MonoBehaviour
     {
         isReadyJump = false;
     }
+    void StartSlide(InputAction.CallbackContext ctx)
+    {
+        isSliding = true;
+    }
+    void EndSlide(InputAction.CallbackContext ctx)
+    {
+        isSliding = false;
+    }
 
     void Update()
     {
         //read value of input
         moveValue = moveInput.ReadValue<Vector2>();
         
-        //if not moving, then must be stationary
-        if(moveValue == Vector2.zero)
+        //order of priority: sliding > running > nothing
+        if(isSliding)
         {
-            state = MoveState.Nothing;
+            state = MoveState.Sliding;
+        }
+        else if(moveValue != Vector2.zero)
+        {
+            state = MoveState.Running;
         }
         else
         {
-            state = MoveState.Running;
+            state = MoveState.Nothing;
         }
     }
 }
