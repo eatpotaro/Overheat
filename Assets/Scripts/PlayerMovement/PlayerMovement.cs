@@ -1,7 +1,9 @@
+using NUnit.Framework.Interfaces;
 using Unity.Burst.Intrinsics;
 using UnityEditor.Callbacks;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -12,8 +14,8 @@ public class PlayerMovement : MonoBehaviour
         Nothing,
         Running,
         Sliding,
-        Wallrun,
-        Dashing
+        Dashing,
+        Wallrunning
     }
 
     [Header("Running")]
@@ -24,6 +26,7 @@ public class PlayerMovement : MonoBehaviour
     private float Speed = 25f;
     private float decelFactor = 7f;
     public Rigidbody PlayerRB;
+    public Transform PlayerCamParent;
     public Transform PlayerCam;
 
     [Header("Jump")]
@@ -41,8 +44,18 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Dash")]
     private InputAction dashAction;
-    public bool isDashing;
-    public float dashMultiplier = 3f;
+    private bool isDashing;
+    private float dashMultiplier = 3f;
+
+    [Header("Wallrun")]
+    private bool leftWall;
+    private RaycastHit leftWallHit;
+    private bool rightWall;
+    private RaycastHit rightWallHit;
+    private float wallCheckDist = 0.36f;
+    private bool isWallrunning = false;
+    private Vector3 wallForward;
+    private Vector3 wallNormal;
 
     [Header("DEBUG")]
     public bool DEBUGTESTFLAG;
@@ -70,6 +83,7 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         CheckFloor();
+        CheckWall();
         
         Jump();
 
@@ -82,10 +96,69 @@ public class PlayerMovement : MonoBehaviour
         isGrounded = Physics.CheckSphere(GroundedCastPos.position, GROUND_SPHERE_RANGE, GroundLayer);
     }
 
+    void CheckWall()
+    {
+        //check if touching a wall and that movement direction
+        rightWall = Physics.Raycast(transform.position, PlayerCamParent.right, out rightWallHit, wallCheckDist, GroundLayer);
+        leftWall = Physics.Raycast(transform.position, -PlayerCamParent.right, out leftWallHit, wallCheckDist, GroundLayer);
+    }
+
     void ApplyPlayerMovement()
     {
         Vector3 playerVel = Vector3.Scale(PlayerRB.linearVelocity, new Vector3(1f, 0f, 1f));
         float playerYVel = PlayerRB.linearVelocity.y;
+
+        //if state is wallrunning, do wallrunning stuff
+        if(state == MoveState.Wallrunning)
+        {
+            //store player speed
+            float playerSpeed = playerVel.magnitude;
+            
+            //if not wallrunning, must have just started wallrunning
+            if(!isWallrunning)
+            {
+                //set wallrning to true 
+                isWallrunning = true;
+
+                Debug.Log(rightWallHit.normal);
+
+                //get vectors for direction of wall run
+                if(rightWall)
+                {
+                    wallNormal = rightWallHit.normal;
+                }
+                else if(leftWall)
+                {
+                    wallNormal = leftWallHit.normal;
+                }
+                wallForward = Vector3.Cross(wallNormal, Vector3.up);
+
+                //if the wallforward vector and player veloicty are not in the same direction, flip wallforward
+                if(Vector3.Dot(wallForward, playerVel) < 0)
+                {
+                    wallForward = -wallForward;
+                }
+            }
+
+            //if below max speed accelerate!
+            if(playerSpeed < maxSpeed)
+            {
+                PlayerRB.AddForce(wallForward * Speed * 5f);
+            }
+
+            //make the player move parallel to wall
+            PlayerRB.linearVelocity = wallForward * Mathf.Min(playerSpeed, Speed);
+            PlayerRB.useGravity = false;
+
+            return;
+        }
+        else
+        {
+            //not wallrunning, so set wallrnuning false
+            isWallrunning = false;
+            PlayerRB.useGravity = true;
+        }
+
         //state is nothing, so try to bring speed to zero
         if(state == MoveState.Nothing)
         {
@@ -100,7 +173,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         //calulate movement direction
-        Vector3 moveVector = PlayerCam.forward * moveValue.y + PlayerCam.right * moveValue.x;
+        Vector3 moveVector = PlayerCamParent.forward * moveValue.y + PlayerCamParent.right * moveValue.x;
         moveVector = new Vector3(moveVector.x, 0f, moveVector.z).normalized; 
 
         float finalSpeed = Speed;
@@ -111,7 +184,7 @@ public class PlayerMovement : MonoBehaviour
             //if move vector is 0, 0, apply dash in forwardd direction instead
             if(moveVector == Vector3.zero)
             {
-                moveVector = Vector3.Scale(PlayerCam.forward, new Vector3(1f, 0f, 1f)).normalized;
+                moveVector = Vector3.Scale(PlayerCamParent.forward, new Vector3(1f, 0f, 1f)).normalized;
             }
             
             //change velocity into direction if not in the correct direction
@@ -186,8 +259,14 @@ public class PlayerMovement : MonoBehaviour
         //read value of input
         moveValue = moveInput.ReadValue<Vector2>();
         
-        //order of priority: dashing > sliding > running > nothing
-        if(isDashing)
+        bool touching = (rightWall && moveValue.x > 0.5f) || (leftWall && moveValue.x < -0.5f);
+
+        //order of priority: Wallrunning > dashing > sliding > running > nothing
+        if(touching && !isGrounded)
+        {
+            state = MoveState.Wallrunning;
+        }
+        else if(isDashing)
         {
             state = MoveState.Dashing;
         }

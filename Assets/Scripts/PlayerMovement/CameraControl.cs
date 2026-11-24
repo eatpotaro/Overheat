@@ -11,7 +11,11 @@ public class CameraControl : MonoBehaviour
     private float rotX, rotY;
     public float MouseSensitivity = 0.3f;
     public Rigidbody PlayerRB;
-    public Camera Camera;
+    public Transform Camera;
+
+    [Header("Camera Controls")]
+    
+    private InputAction pauseInput;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -19,6 +23,9 @@ public class CameraControl : MonoBehaviour
     {
         //assign input
         mouseLook = InputSystem.actions.FindAction("View");
+        pauseInput = InputSystem.actions.FindAction("Pause");
+
+        pauseInput.started += Pause;
 
         //sets cursor to be locked in center and invisible
         Cursor.visible = false;
@@ -28,6 +35,12 @@ public class CameraControl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //if cursor is not locked, do not move camera
+        if(Cursor.lockState == CursorLockMode.None)
+        {
+            return;
+        }
+
         //read look value
         lookValue = mouseLook.ReadValue<Vector2>();
         
@@ -41,6 +54,18 @@ public class CameraControl : MonoBehaviour
 
         //apply rotation
         PlayerRB.MoveRotation(Quaternion.Euler(0f, rotY, 0f));
-        Camera.transform.localRotation = Quaternion.Euler(rotX, 0f, 0f);
+        Camera.localRotation = Quaternion.Euler(rotX, 0f, 0f);
+    }
+
+    void Pause(InputAction.CallbackContext ctx)
+    {
+        if(Cursor.lockState == CursorLockMode.None)
+        {
+            Cursor.lockState = CursorLockMode.Locked;   
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.None;   
+        }
     }
 }
