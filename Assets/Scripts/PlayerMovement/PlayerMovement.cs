@@ -52,8 +52,9 @@ public class PlayerMovement : MonoBehaviour
     private RaycastHit leftWallHit;
     private bool rightWall;
     private RaycastHit rightWallHit;
-    private float wallCheckDist = 0.36f;
+    private float wallCheckDist = 0.4f;
     private bool isWallrunning = false;
+    private bool canWallRun = true;
     private Vector3 wallForward;
     private Vector3 wallNormal;
 
@@ -98,9 +99,26 @@ public class PlayerMovement : MonoBehaviour
 
     void CheckWall()
     {
+        //if cannot wallrun, return
+        if(!canWallRun)
+        {
+            return;
+        }
+
         //check if touching a wall and that movement direction
         rightWall = Physics.Raycast(transform.position, PlayerCamParent.right, out rightWallHit, wallCheckDist, GroundLayer);
         leftWall = Physics.Raycast(transform.position, -PlayerCamParent.right, out leftWallHit, wallCheckDist, GroundLayer);
+
+        //make sure to not wallrun on walls that are wrongly angled
+        if(rightWall && ((Vector3.Angle(Vector2.up, rightWallHit.normal) % 180f) < 80f || (Vector3.Angle(Vector2.up, rightWallHit.normal) % 180f) > 100f))
+        {
+            rightWall = false;
+        } 
+        
+        if(leftWall && ((Vector3.Angle(Vector2.up, leftWallHit.normal) % 180f) < 80f || (Vector3.Angle(Vector2.up, leftWallHit.normal) % 180f) > 100f))
+        {
+            leftWall = false;
+        } 
     }
 
     void ApplyPlayerMovement()
@@ -120,8 +138,6 @@ public class PlayerMovement : MonoBehaviour
                 //set wallrning to true 
                 isWallrunning = true;
 
-                Debug.Log(rightWallHit.normal);
-
                 //get vectors for direction of wall run
                 if(rightWall)
                 {
@@ -133,11 +149,19 @@ public class PlayerMovement : MonoBehaviour
                 }
                 wallForward = Vector3.Cross(wallNormal, Vector3.up);
 
+                //if player velocity magnitude is very low, use directino player facing instead
+                if(playerVel.magnitude < 1f)
+                {
+                    playerVel = PlayerCamParent.forward;
+                }
+
                 //if the wallforward vector and player veloicty are not in the same direction, flip wallforward
                 if(Vector3.Dot(wallForward, playerVel) < 0)
                 {
                     wallForward = -wallForward;
                 }
+
+                playerVel = Vector3.Scale(PlayerRB.linearVelocity, new Vector3(1f, 0f, 1f));
             }
 
             //if below max speed accelerate!
@@ -146,10 +170,26 @@ public class PlayerMovement : MonoBehaviour
                 PlayerRB.AddForce(wallForward * Speed * 5f);
             }
 
-            //make the player move parallel to wall
-            PlayerRB.linearVelocity = wallForward * Mathf.Min(playerSpeed, Speed);
-            PlayerRB.useGravity = false;
+            //make player "sticky" so can stay on convex curved walls
+            PlayerRB.AddForce(-wallNormal * 15f);
 
+            //make the player move parallel to wall
+            PlayerRB.linearVelocity = wallForward * Mathf.Min(playerSpeed, Speed) + new Vector3(0f, Mathf.Max(playerYVel), 0f);
+            
+            //if player is moving up, keep gravity. otherwiser remove it
+            if(playerYVel > 0f)
+            {
+                playerYVel += Physics.gravity.y * Time.fixedDeltaTime;
+                playerYVel = Mathf.Max(playerYVel, 0f);
+            }
+            else
+            {
+                playerYVel = 0f;
+            }
+            
+            PlayerRB.linearVelocity = new Vector3(PlayerRB.linearVelocity.x, playerYVel, PlayerRB.linearVelocity.z);
+
+            PlayerRB.useGravity = false;
             return;
         }
         else
@@ -188,7 +228,7 @@ public class PlayerMovement : MonoBehaviour
             }
             
             //change velocity into direction if not in the correct direction
-            if(Vector3.Dot(moveVector.normalized, playerVel.normalized) < 0.5f);
+            if(Vector3.Dot(moveVector.normalized, playerVel.normalized) < -0.2f);
             {
                 PlayerRB.linearVelocity = moveVector * playerVel.magnitude + Vector3.up * playerYVel;
             }
@@ -226,6 +266,24 @@ public class PlayerMovement : MonoBehaviour
             //to prevent being bouncy when holding jump
             isReadyJump = false;
         }
+
+        if(isReadyJump && (leftWall || rightWall))
+        {
+            Vector3 jumpDir = wallNormal.normalized;  
+            
+            PlayerRB.AddForce(jumpDir * jumpForce * 2);
+            PlayerRB.AddForce(PlayerRB.transform.up * jumpForce);
+
+            isReadyJump = false;
+            canWallRun = false;
+
+            Invoke(nameof(ResetWallRun), 0.3f);
+        }
+    }
+
+    void ResetWallRun()
+    {
+        canWallRun = true;
     }
 
     void StartJump(InputAction.CallbackContext ctx)
@@ -262,7 +320,7 @@ public class PlayerMovement : MonoBehaviour
         bool touching = (rightWall && moveValue.x > 0.5f) || (leftWall && moveValue.x < -0.5f);
 
         //order of priority: Wallrunning > dashing > sliding > running > nothing
-        if(touching && !isGrounded)
+        if(touching && !isGrounded && canWallRun)
         {
             state = MoveState.Wallrunning;
         }
