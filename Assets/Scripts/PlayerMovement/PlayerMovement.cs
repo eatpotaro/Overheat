@@ -45,14 +45,14 @@ public class PlayerMovement : MonoBehaviour
     [Header("Dash")]
     private InputAction dashAction;
     private bool isDashing;
-    private float dashMultiplier = 3f;
+    private float dashMultiplier = 4f;
 
     [Header("Wallrun")]
     private bool leftWall;
     private RaycastHit leftWallHit;
     private bool rightWall;
     private RaycastHit rightWallHit;
-    private float wallCheckDist = 0.4f;
+    private float wallCheckDist = 0.6f;
     private bool isWallrunning = false;
     private bool canWallRun = true;
     private Vector3 wallForward;
@@ -170,11 +170,14 @@ public class PlayerMovement : MonoBehaviour
                 PlayerRB.AddForce(wallForward * Speed * 5f);
             }
 
-            //make player "sticky" so can stay on convex curved walls
-            PlayerRB.AddForce(-wallNormal * 15f);
+            //add normal force 
+            PlayerRB.AddForce(wallForward * Speed);
 
-            //make the player move parallel to wall
-            PlayerRB.linearVelocity = wallForward * Mathf.Min(playerSpeed, Speed) + new Vector3(0f, Mathf.Max(playerYVel), 0f);
+            //make player "sticky" so can stay on convex curved walls
+            PlayerRB.AddForce(-wallNormal * 150f);
+
+            //add vertical component
+            PlayerRB.linearVelocity = new Vector3(PlayerRB.linearVelocity.x, Mathf.Max(playerYVel), PlayerRB.linearVelocity.z);
             
             //if player is moving up, keep gravity. otherwiser remove it
             if(playerYVel > 0f)
@@ -200,8 +203,9 @@ public class PlayerMovement : MonoBehaviour
         }
 
         //state is nothing, so try to bring speed to zero
-        if(state == MoveState.Nothing)
+        if(state == MoveState.Nothing && !isGrounded)
         {
+
             PlayerRB.AddForce(-playerVel * decelFactor);
             return;
         }
@@ -226,6 +230,14 @@ public class PlayerMovement : MonoBehaviour
             {
                 moveVector = Vector3.Scale(PlayerCamParent.forward, new Vector3(1f, 0f, 1f)).normalized;
             }
+
+            //if maxspeed == maxspeedbase, then this is first fixedframe when dashing start
+            //add a little impulse and cancel  velocity
+            if(maxSpeed == maxSpeedBase)
+            {
+                PlayerRB.AddForce(moveVector * jumpForce / 2);
+                PlayerRB.linearVelocity = Vector3.Scale(PlayerRB.linearVelocity, new Vector3(1f, 0f, 1f));
+            }
             
             //change velocity into direction if not in the correct direction
             if(Vector3.Dot(moveVector.normalized, playerVel.normalized) < -0.2f);
@@ -247,7 +259,7 @@ public class PlayerMovement : MonoBehaviour
         {
             finalSpeed *= 5f;
         }
-        
+
         //decelerate in movement direction and acceslsarte in movement vector direction
         PlayerRB.AddForce(-playerVel * decelFactor);
         PlayerRB.AddForce(moveVector * decelFactor);
