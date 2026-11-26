@@ -1,10 +1,6 @@
-using System;
-using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.LightTransport;
+using System.Collections.Generic;
 
 public class Projectile : MonoBehaviour
 {
@@ -49,7 +45,7 @@ public class Projectile : MonoBehaviour
         for(int i = 0; i < enemiesInBlast.Length; i++)
         {
             enemiesInBlast[i].rb.AddExplosionForce(force, position, range, 0.5f);
-            enemiesInBlast[i].Damage( (int) (Math.Max( (float)damage / Mathf.Max(distances[i], 1f), 0f ) ) );
+            enemiesInBlast[i].Damage( (int) (Mathf.Max( (float)damage / Mathf.Max(distances[i], 1f), 0f ) ) );
         }
     }
 

@@ -1,15 +1,11 @@
-using NUnit.Framework.Interfaces;
-using Unity.Burst.Intrinsics;
-using UnityEditor.Callbacks;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
 
 public class PlayerMovement : MonoBehaviour
 {
     [Header("State")]
-    private MoveState state = MoveState.Nothing;
-    private enum MoveState
+    public MoveState state = MoveState.Nothing;
+    public enum MoveState
     {
         Nothing,
         Running,
@@ -48,9 +44,9 @@ public class PlayerMovement : MonoBehaviour
     private float dashMultiplier = 3.5f;
 
     [Header("Wallrun")]
-    private bool leftWall;
+    public bool leftWall;
     private RaycastHit leftWallHit;
-    private bool rightWall;
+    public bool rightWall;
     private RaycastHit rightWallHit;
     private float wallCheckDist = 0.6f;
     private bool isWallrunning = false;
@@ -203,12 +199,6 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        //if state is sliding, dont change speed
-        if(state == MoveState.Sliding)
-        {
-            return;
-        }
-
         //calulate movement direction
         Vector3 moveVector = PlayerCamParent.forward * moveValue.y + PlayerCamParent.right * moveValue.x;
         moveVector = new Vector3(moveVector.x, 0f, moveVector.z).normalized; 
@@ -229,10 +219,7 @@ public class PlayerMovement : MonoBehaviour
             if(maxSpeed == maxSpeedBase)
             {
                 //change velocity into direction if not in the correct direction
-                if(Vector3.Dot(moveVector.normalized, playerVel.normalized) < -0.2f)
-                {
-                    PlayerRB.linearVelocity = moveVector * playerVel.magnitude;
-                }
+                PlayerRB.linearVelocity = moveVector * playerVel.magnitude;
 
                 PlayerRB.linearVelocity = new Vector3(PlayerRB.linearVelocity.x, Mathf.Max(playerYVel, 0f), PlayerRB.linearVelocity.z);
 
@@ -247,6 +234,13 @@ public class PlayerMovement : MonoBehaviour
         {
             maxSpeed = maxSpeedBase;
         }
+
+        //if state is sliding, dont change speed
+        if(state == MoveState.Sliding)
+        {
+            return;
+        }
+
 
         //add force. initially have fast accel, but then slow when at max speed
         if(Vector3.Scale(PlayerRB.linearVelocity, new Vector3(1f, 0f, 1f)).sqrMagnitude < maxSpeed*maxSpeed)
