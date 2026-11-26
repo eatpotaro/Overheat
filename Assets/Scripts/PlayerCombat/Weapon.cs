@@ -6,27 +6,36 @@ public class Weapon : MonoBehaviour
     [Header("Aim")]
     public Transform pivotPoint;
     public Vector3 lookAt;
+    public Transform playerCam;
 
     [Header("Position")]
     private Vector3 targetPosition;
     public Vector3 activePosition;
+    public Vector3 inactivePosition;
     private float returnSpeed = 6f;
     private float recoilSpeed = 15f;
     private float currentSpeed = 6f;
 
     [Header("Shooting")]
     public float cooldown;
-    private bool isReadyShoot = true;
+    protected bool isReadyShoot = true;
     public float recoilForce;
+    public bool equipped;
+    public Transform shotPoint;
 
-    void Start()
+    protected void Start()
     {
-        targetPosition = activePosition;        
+        targetPosition = inactivePosition;        
     }
 
     // Update is called once per frame
-    void Update()
+    protected void Update()
     {
+        if(!equipped)
+        {
+            lookAt = transform.position + Vector3.down;    
+        }
+
         transform.forward = Vector3.Lerp(transform.forward, (lookAt - transform.position).normalized, Time.deltaTime * 9f);
         transform.localPosition = Vector3.Lerp(transform.localPosition, targetPosition, Time.deltaTime * currentSpeed);
     }
@@ -71,6 +80,21 @@ public class Weapon : MonoBehaviour
     }
     public virtual void Equip()
     {
+        equipped = true;
         targetPosition = activePosition;
     }
+
+    public virtual void UnEquip()
+    {
+        equipped = false;
+        targetPosition = inactivePosition;
+    }
+    public void CreateTracer(HitscanTracer tracer, RaycastHit hit, bool didHit)
+    {
+        //draw line between gun shoot point and hit
+        HitscanTracer hitscanTracer = Instantiate(tracer, shotPoint.position, Quaternion.LookRotation(hit.point - shotPoint.position));
+        hitscanTracer.target = hit.point;
+        hitscanTracer.hitSomething = didHit;
+    }
+
 }

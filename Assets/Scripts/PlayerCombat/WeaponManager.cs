@@ -13,6 +13,7 @@ public class WeaponManager : MonoBehaviour
     private InputAction Eqiup3;
 
     [Header("Selecting Weapon")]
+    public int numUnlockWeapons;
     public Weapon[] UnlockedWeapons;
     public int selectedWeaponID = 0;
     public Weapon selectedWeapon; 
@@ -23,18 +24,31 @@ public class WeaponManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //at the beginning, select nothing
+        selectedWeaponID = -1;
+
         //assign inputs and respective methods
         Primary = InputSystem.actions.FindAction("Primary");
         Secondary = InputSystem.actions.FindAction("Secondary");
-        Eqiup1 = InputSystem.actions.FindAction("Eqiup1");
-        Eqiup2 = InputSystem.actions.FindAction("Eqiup2");
-        Eqiup3 = InputSystem.actions.FindAction("Eqiup3");
+        Eqiup1 = InputSystem.actions.FindAction("Equip1");
+        Eqiup2 = InputSystem.actions.FindAction("Equip2");
+        Eqiup3 = InputSystem.actions.FindAction("Equip3");
 
         Primary.started += DoPrimary;
+
+        Eqiup1.started += EquipWeapon1;
+        Eqiup2.started += EquipWeapon2;
+        Eqiup3.started += EquipWeapon3;
     }
 
     void FixedUpdate()
     {
+        //return if no selected weapon
+        if(selectedWeaponID == -1)
+        {
+            return;
+        }
+
         RaycastHit hit;
         if(Physics.Raycast(Camera.position, Camera.forward, out hit, 100f))
         {
@@ -49,6 +63,54 @@ public class WeaponManager : MonoBehaviour
 
     void DoPrimary(InputAction.CallbackContext ctx)
     {
+        //return if no selected weapon
+        if(selectedWeaponID == -1)
+        {
+            return;
+        }
+
         selectedWeapon.Primary();
+    }
+
+    void EquipNewWeapon(int weaponID)
+    {   
+        if(selectedWeaponID != -1)
+        {
+            selectedWeapon.UnEquip();
+        }
+
+        selectedWeaponID = weaponID;
+        selectedWeapon = UnlockedWeapons[selectedWeaponID];
+        selectedWeapon.Equip();
+    }
+
+    void EquipWeapon1(InputAction.CallbackContext ctx)
+    {
+        if(numUnlockWeapons < 1)
+        {
+            return;
+        }
+        
+        EquipNewWeapon(0);
+    }
+
+    void EquipWeapon2(InputAction.CallbackContext ctx)
+    {
+        if(numUnlockWeapons < 2)
+        {
+            return;
+        }
+        
+        EquipNewWeapon(1);
+    }
+
+    void EquipWeapon3(InputAction.CallbackContext ctx)
+    {
+        if(numUnlockWeapons < 3)
+        {
+            return;
+        }
+        
+        EquipNewWeapon(2);
     }
 }
