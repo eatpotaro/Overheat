@@ -31,14 +31,13 @@ public class StickyBomb : Projectile
 
                 //calculate offsets so bomb sticks to hit object
                 stuckTransform = hit.transform;
-                offsetPos = hit.point - stuckTransform.position; 
-                offsetRot = transform.eulerAngles-stuckTransform.eulerAngles;
-                transform.localEulerAngles = offsetRot;
-                transform.localPosition = offsetPos;
 
-                //move in the same frame so no jank
+                offsetRot = parent.eulerAngles - stuckTransform.eulerAngles;
+                parent.rotation = Quaternion.Euler(stuckTransform.rotation.eulerAngles + offsetRot);
+
+                offsetPos = hit.point - stuckTransform.position; 
                 parent.position = stuckTransform.position;
-                parent.rotation = stuckTransform.rotation;
+                transform.localPosition = offsetPos;
             }
             else
             {
@@ -50,7 +49,7 @@ public class StickyBomb : Projectile
         }       
 
         parent.position = stuckTransform.position;
-        parent.rotation = stuckTransform.rotation;
+        parent.rotation = Quaternion.Euler(stuckTransform.rotation.eulerAngles + offsetRot);
     }
     
     void Unstick()

@@ -111,8 +111,10 @@ public class Weapon : MonoBehaviour
     }
     public Projectile CreateProjectile(ProjectileParent p, Vector3 pos, Vector3 forward)
     {
-        Projectile projectile = Instantiate(p, pos, Quaternion.LookRotation(forward, Vector3.up)).projectile;
+        Projectile projectile = Instantiate(p, pos, Quaternion.identity).projectile;
+
         projectile.enemyManager = enemyManager;
+        projectile.transform.rotation = Quaternion.LookRotation(forward, Vector3.up);
 
         return projectile;
     }
