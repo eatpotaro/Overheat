@@ -43,7 +43,7 @@ public class Pistol : Weapon
 
         CreateTracer(tracer, hit, didHit);
     
-        Recoil(primaryCooldown);
+        Recoil(recoilForce, primaryCooldown);
 
         //call the original primary (used cooldowns and such)
         base.Primary();
@@ -67,6 +67,8 @@ public class Pistol : Weapon
 
         Projectile p = CreateProjectile(stickyBomb, shotPoint.position, (hit.point - shotPoint.position).normalized);
         p.Create(secondaryDamage, new List<string>());
+
+        Recoil(recoilForce * 1.5f, secondaryCooldown);
 
         //call orignal secondary for cooldown and such
         base.Secondary();

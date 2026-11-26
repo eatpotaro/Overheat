@@ -3,6 +3,7 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     public EnemyManager enemyManager;
+    public Rigidbody rb;
     public int Health;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created

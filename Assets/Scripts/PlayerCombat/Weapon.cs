@@ -20,7 +20,7 @@ public class Weapon : MonoBehaviour
     public float secondaryCooldown;
     protected bool isReadyPrimary = true;
     protected bool isReadySecondary = true;
-    public float recoilForce;
+    public float recoilForce = 0.6f;
     public bool equipped;
     public Transform shotPoint;
 
@@ -67,13 +67,13 @@ public class Weapon : MonoBehaviour
 
         isReadyPrimary = false;
         isReadySecondary = false;
-        Invoke(nameof(ResetReadyShoot), primaryCooldown);
+        Invoke(nameof(ResetReadyShoot), secondaryCooldown);
     }
 
-    public virtual void Recoil(float cooldown)
+    public virtual void Recoil(float force, float cooldown)
     {
         //move back a lil bit
-        targetPosition = activePosition - (Vector3.forward * Random.Range(0.3f, 0.6f) * recoilForce);
+        targetPosition = activePosition - (Vector3.forward * Random.Range(0.8f, 1f) * recoilForce);
         currentSpeed = recoilSpeed;
 
         //reset position after half cooldown time

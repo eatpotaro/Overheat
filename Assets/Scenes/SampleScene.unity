@@ -261,7 +261,7 @@ GameObject:
   - component: {fileID: 295579168}
   - component: {fileID: 295579172}
   - component: {fileID: 295579173}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: CubeEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -401,6 +401,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   enemyManager: {fileID: 849472347}
+  rb: {fileID: 295579172}
   Health: 100
 --- !u!1 &303354615
 GameObject:
@@ -1002,7 +1003,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 247
+    m_Bits: 503
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -1492,7 +1493,7 @@ MonoBehaviour:
   shotPoint: {fileID: 747588257}
   enemyManager: {fileID: 849472347}
   primaryDamage: 40
-  secondaryDamage: 30
+  secondaryDamage: 100
   tracer: {fileID: 1268950771054761582, guid: 9f954c0eac6ebfc4bac9c65085ea3463, type: 3}
   stickyBomb: {fileID: 7965006435122429953, guid: 0f330e5a494535441b1876c6b87b44b0, type: 3}
 --- !u!43 &369144619
@@ -3223,6 +3224,7 @@ MonoBehaviour:
   - {fileID: 295579167}
   EnemyValues:
   - {fileID: 295579173}
+  player: {fileID: 849472346}
 --- !u!1 &870615609
 GameObject:
   m_ObjectHideFlags: 0

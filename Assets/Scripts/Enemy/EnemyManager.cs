@@ -5,6 +5,7 @@ public class EnemyManager : MonoBehaviour
 {
     public List<GameObject> EnemyObjects;
     public List<Enemy> EnemyValues;
+    public Rigidbody player;
 
     public bool GetEnemyFromObject(Transform trans, out Enemy e)
     {

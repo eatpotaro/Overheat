@@ -1,11 +1,17 @@
+using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.LightTransport;
 
 public class Projectile : MonoBehaviour
 {
     public EnemyManager enemyManager;
     public int damage;
     public LayerMask whatIsNotPlayer;
+    public LayerMask whatIsEnemy;
 
     protected virtual void Expire()
     {
@@ -15,5 +21,41 @@ public class Projectile : MonoBehaviour
     public virtual void Create(int damage, List<string> args)
     {
         
+    }
+
+    public void ExplosionToEnemy(Vector3 position, float range, int damage, float force)
+    {
+        if(!Physics.CheckSphere(position, range, whatIsEnemy))
+        {
+            return;
+        }
+
+        List<Enemy> enemiesInBlastList = new List<Enemy>(); 
+        List<float> distancesList = new List<float>();
+        
+        for(int i = 0; i < enemyManager.EnemyObjects.Count; i++)
+        {
+            float dist = Vector3.Distance(enemyManager.EnemyValues[i].transform.position, position);
+            if(dist < range)
+            {
+                enemiesInBlastList.Add(enemyManager.EnemyValues[i]);
+                distancesList.Add(dist);
+            }
+        }
+
+        Enemy[] enemiesInBlast = enemiesInBlastList.ToArray();
+        float[] distances = distancesList.ToArray();
+
+        for(int i = 0; i < enemiesInBlast.Length; i++)
+        {
+            enemiesInBlast[i].rb.AddExplosionForce(force, position, range, 0.5f);
+            enemiesInBlast[i].Damage( (int) (Math.Max( (float)damage / Mathf.Max(distances[i], 1f), 0f ) ) );
+        }
+    }
+
+    public void ExplosionToPlayer(Vector3 position, float range, int damage, float force, bool friendly)
+    {
+        Rigidbody rb = enemyManager.player;
+        rb.AddExplosionForce(force, position, range, 0.5f);
     }
 }

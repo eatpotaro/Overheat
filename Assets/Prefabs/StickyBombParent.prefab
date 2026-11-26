@@ -105,12 +105,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StickyBomb
   enemyManager: {fileID: 0}
-  damage: 0
+  damage: 150
   whatIsNotPlayer:
     serializedVersion: 2
-    m_Bits: 247
+    m_Bits: 503
+  whatIsEnemy:
+    serializedVersion: 2
+    m_Bits: 256
   speed: 2
   parent: {fileID: 1480002584955229522}
+  fuseLength: 1.44
+  range: 4
+  explodeForce: 800
 --- !u!1 &5923486102610166071
 GameObject:
   m_ObjectHideFlags: 0
