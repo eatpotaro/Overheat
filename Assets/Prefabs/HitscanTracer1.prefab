@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4973638115531738827}
   - component: {fileID: 3352967660227759893}
   - component: {fileID: 1268950771054761582}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: HitscanTracer1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -223,6 +223,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e1b0b8162cf7f44a9ffe9d018564826, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitscanTracer
-  speed: 2
+  speed: 4
   hitSomething: 0
   target: {x: 0, y: 0, z: 0}

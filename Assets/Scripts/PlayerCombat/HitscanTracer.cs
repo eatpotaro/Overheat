@@ -15,7 +15,7 @@ public class HitscanTracer : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         if(Vector3.Distance(target, transform.position) < speed && hitSomething)
         {

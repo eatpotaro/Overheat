@@ -3,17 +3,33 @@ using UnityEngine;
 
 public class EnemyManager : MonoBehaviour
 {
-    public Dictionary<GameObject, Enemy> EnemyDict;
+    public List<GameObject> EnemyObjects;
+    public List<Enemy> EnemyValues;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public bool GetEnemyFromObject(Transform trans, out Enemy e)
     {
-        
+        if(trans == null)
+        {
+            e = null;
+            return false;
+        }
+
+        GameObject go = trans.gameObject;
+
+        if(EnemyObjects.Contains(go))
+        {
+            e = EnemyValues[EnemyObjects.IndexOf(go)];
+            return true;
+        }
+
+        e = null;
+        return false;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void Remove(GameObject go)
     {
-        
+        int index = EnemyObjects.IndexOf(go);
+        EnemyObjects.RemoveAt(index);
+        EnemyValues.RemoveAt(index);
     }
 }

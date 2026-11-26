@@ -35,6 +35,7 @@ public class WeaponManager : MonoBehaviour
         Eqiup3 = InputSystem.actions.FindAction("Equip3");
 
         Primary.started += DoPrimary;
+        Secondary.started += DoSecondary;
 
         Eqiup1.started += EquipWeapon1;
         Eqiup2.started += EquipWeapon2;
@@ -70,6 +71,17 @@ public class WeaponManager : MonoBehaviour
         }
 
         selectedWeapon.Primary();
+    }
+
+    void DoSecondary(InputAction.CallbackContext ctx)
+    {
+        //return if no selected weapon
+        if(selectedWeaponID == -1)
+        {
+            return;
+        }
+
+        selectedWeapon.Secondary();
     }
 
     void EquipNewWeapon(int weaponID)

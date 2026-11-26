@@ -1,4 +1,3 @@
-using System.Net;
 using UnityEngine;
 
 public class Weapon : MonoBehaviour
@@ -17,11 +16,18 @@ public class Weapon : MonoBehaviour
     private float currentSpeed = 6f;
 
     [Header("Shooting")]
-    public float cooldown;
-    protected bool isReadyShoot = true;
+    public float primaryCooldown;
+    public float secondaryCooldown;
+    protected bool isReadyPrimary = true;
+    protected bool isReadySecondary = true;
     public float recoilForce;
     public bool equipped;
     public Transform shotPoint;
+
+    [Header("Damage")]
+    public EnemyManager enemyManager;
+    public int primaryDamage;
+    public int secondaryDamage;
 
     protected void Start()
     {
@@ -42,23 +48,29 @@ public class Weapon : MonoBehaviour
 
     public virtual void Primary()
     {
-        if(!isReadyShoot)
+        if(!isReadyPrimary)
         {
             return;
         }
 
-        isReadyShoot = false;
-        Invoke(nameof(ResetReadyShoot), cooldown);
-
-        Recoil();
+        isReadyPrimary = false;
+        isReadySecondary = false;
+        Invoke(nameof(ResetReadyShoot), primaryCooldown);
     }
 
     public virtual void Secondary()
     {
-        Recoil();
+        if(!isReadyPrimary)
+        {
+            return;
+        }
+
+        isReadyPrimary = false;
+        isReadySecondary = false;
+        Invoke(nameof(ResetReadyShoot), primaryCooldown);
     }
 
-    public virtual void Recoil()
+    public virtual void Recoil(float cooldown)
     {
         //move back a lil bit
         targetPosition = activePosition - (Vector3.forward * Random.Range(0.3f, 0.6f) * recoilForce);
@@ -76,7 +88,8 @@ public class Weapon : MonoBehaviour
 
     public void ResetReadyShoot()
     {
-        isReadyShoot = true;
+        isReadyPrimary = true;
+        isReadySecondary = true;
     }
     public virtual void Equip()
     {
@@ -96,5 +109,11 @@ public class Weapon : MonoBehaviour
         hitscanTracer.target = hit.point;
         hitscanTracer.hitSomething = didHit;
     }
+    public Projectile CreateProjectile(ProjectileParent p, Vector3 pos, Vector3 forward)
+    {
+        Projectile projectile = Instantiate(p, pos, Quaternion.LookRotation(forward, Vector3.up)).projectile;
+        projectile.enemyManager = enemyManager;
 
+        return projectile;
+    }
 }

@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 235357317}
   - component: {fileID: 235357320}
   - component: {fileID: 235357318}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: WeaponOverlayCam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -260,8 +260,9 @@ GameObject:
   - component: {fileID: 295579169}
   - component: {fileID: 295579168}
   - component: {fileID: 295579172}
+  - component: {fileID: 295579173}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: CubeEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -387,6 +388,20 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &295579173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 295579167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 301c947327284c54bba4df2e743c165c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  enemyManager: {fileID: 849472347}
+  Health: 100
 --- !u!1 &303354615
 GameObject:
   m_ObjectHideFlags: 0
@@ -933,7 +948,7 @@ GameObject:
   - component: {fileID: 330585545}
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PlayerCam
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
@@ -987,7 +1002,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 119
+    m_Bits: 247
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -1341,7 +1356,7 @@ GameObject:
   - component: {fileID: 347865029}
   - component: {fileID: 347865028}
   - component: {fileID: 347865027}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PlayerModel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1355,7 +1370,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 347865025}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -1470,11 +1485,16 @@ MonoBehaviour:
   playerCam: {fileID: 330585546}
   activePosition: {x: 0.4, y: -0.25, z: 0.013}
   inactivePosition: {x: 0.4, y: -0.8, z: -0.8}
-  cooldown: 0.3
+  primaryCooldown: 0.3
+  secondaryCooldown: 0.7
   recoilForce: 1
   equipped: 0
   shotPoint: {fileID: 747588257}
-  tracerPrefab: {fileID: 1268950771054761582, guid: 9f954c0eac6ebfc4bac9c65085ea3463, type: 3}
+  enemyManager: {fileID: 849472347}
+  primaryDamage: 40
+  secondaryDamage: 30
+  tracer: {fileID: 1268950771054761582, guid: 9f954c0eac6ebfc4bac9c65085ea3463, type: 3}
+  stickyBomb: {fileID: 7965006435122429953, guid: 0f330e5a494535441b1876c6b87b44b0, type: 3}
 --- !u!43 &369144619
 Mesh:
   m_ObjectHideFlags: 0
@@ -1792,7 +1812,7 @@ GameObject:
   - component: {fileID: 429798840}
   - component: {fileID: 429798839}
   - component: {fileID: 429798838}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2518,7 +2538,7 @@ GameObject:
   m_Component:
   - component: {fileID: 515934668}
   - component: {fileID: 515934669}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: PlayerCamParent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2566,7 +2586,7 @@ GameObject:
   m_Component:
   - component: {fileID: 655193394}
   - component: {fileID: 655193395}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: WeaponManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3091,7 +3111,8 @@ GameObject:
   - component: {fileID: 849472345}
   - component: {fileID: 849472344}
   - component: {fileID: 849472346}
-  m_Layer: 0
+  - component: {fileID: 849472347}
+  m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3186,6 +3207,22 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 112
   m_CollisionDetection: 2
+--- !u!114 &849472347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 849472342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0647f5854f6cfe44f9bc59c871b9ca38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
+  EnemyObjects:
+  - {fileID: 295579167}
+  EnemyValues:
+  - {fileID: 295579173}
 --- !u!1 &870615609
 GameObject:
   m_ObjectHideFlags: 0
@@ -3197,7 +3234,7 @@ GameObject:
   - component: {fileID: 870615610}
   - component: {fileID: 870615612}
   - component: {fileID: 870615611}
-  m_Layer: 5
+  m_Layer: 3
   m_Name: Crosshair
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3308,10 +3345,14 @@ MonoBehaviour:
   playerCam: {fileID: 330585545}
   activePosition: {x: 0.4, y: -0.25, z: 0.013}
   inactivePosition: {x: 0.4, y: -0.8, z: -0.8}
-  cooldown: 0.5
+  primaryCooldown: 0
+  secondaryCooldown: 0
   recoilForce: 1
   equipped: 0
   shotPoint: {fileID: 0}
+  enemyManager: {fileID: 0}
+  primaryDamage: 0
+  secondaryDamage: 0
 --- !u!43 &1150465362
 Mesh:
   m_ObjectHideFlags: 0
@@ -7859,7 +7900,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2133281531}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: JumpCastPos
   m_TagString: Untagged
   m_Icon: {fileID: 8418204508859773708, guid: 0000000000000000d000000000000000, type: 0}
