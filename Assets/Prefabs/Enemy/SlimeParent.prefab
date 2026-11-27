@@ -66,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 7397659539795428015, guid: 11dd0cb01ade2b94aa58aef8a09f86a4, type: 3}
+  - {fileID: 2100000, guid: 84f25bfc4f2cbfd4f93de385aaed4e71, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 3480141145592484917}
   - component: {fileID: 8966311382431209543}
   - component: {fileID: 3490807320427585412}
+  - component: {fileID: 1089764223361765374}
   m_Layer: 8
   m_Name: Body
   m_TagString: Untagged
@@ -180,7 +181,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -8405449389619649730, guid: 11dd0cb01ade2b94aa58aef8a09f86a4, type: 3}
+  - {fileID: 2100000, guid: c6038105fead6cb46ac1c3a800b8b66b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -212,6 +213,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4948016341265488964}
   m_Mesh: {fileID: 8604045607132181640, guid: 11dd0cb01ade2b94aa58aef8a09f86a4, type: 3}
+--- !u!114 &1089764223361765374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4948016341265488964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d3c8105c90c11d4781c153ae80ef859, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrollMaterial
+  rend: {fileID: 8966311382431209543}
 --- !u!1 &7938857119649229052
 GameObject:
   m_ObjectHideFlags: 0
@@ -300,7 +314,7 @@ MonoBehaviour:
   enemyManager: {fileID: 0}
   rb: {fileID: 4280574476632886233}
   health: 100
-  damage: 10
+  damage: 20
   notEnemy:
     serializedVersion: 2
     m_Bits: 255
@@ -395,7 +409,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 7397659539795428015, guid: 11dd0cb01ade2b94aa58aef8a09f86a4, type: 3}
+  - {fileID: 2100000, guid: 84f25bfc4f2cbfd4f93de385aaed4e71, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

@@ -33,11 +33,12 @@ public class EnemyProjectileBasic : Projectile
         rb.linearVelocity = direc * speed;
     }
 
-    public void Deflect()
+    public override void Deflect()
     {
         friendly = true;
         gameObject.layer = 7;
         rb.linearVelocity = -rb.linearVelocity;
+        direc = -direc;
     }
 
     protected override void Expire()

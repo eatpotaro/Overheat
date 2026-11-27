@@ -40,6 +40,10 @@ public class Projectile : MonoBehaviour
         return enemiesInBlastList;
     }
 
+    public virtual void Deflect()
+    {
+    }
+
     public void ExplosionToEnemy(Vector3 position, float range, int damage, float force)
     {
         if(!Physics.CheckSphere(position, range, whatIsEnemy))

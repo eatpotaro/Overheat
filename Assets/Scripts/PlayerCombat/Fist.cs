@@ -12,6 +12,7 @@ public class Fist : Weapon
     public float force;
     List<Projectile> hitProjectiles = new List<Projectile>();
     public Transform explosionPoint;
+    public Transform deflectionPoint;
 
     void Start()
     {
@@ -27,7 +28,24 @@ public class Fist : Weapon
         transform.forward = playerCam.forward;
         transform.localPosition = Vector3.Lerp(transform.localPosition, targetPosition, Time.deltaTime * currentSpeed);
 
-        
+        if(isDeflectActive)
+        {
+            Collider[] colliders = Physics.OverlapBox(deflectionPoint.position, Vector3.one * range, playerCam.rotation);
+            foreach(Collider c in colliders)
+            {
+                Projectile p;
+                if(c.TryGetComponent<Projectile>(out p))
+                {
+                    if(hitProjectiles.Contains(p))
+                    {
+                        continue;
+                    }
+
+                    hitProjectiles.Add(p);
+                    p.Deflect();
+                }
+            }
+        }
     }
 
     public override void Recoil(float force, float cooldown)
