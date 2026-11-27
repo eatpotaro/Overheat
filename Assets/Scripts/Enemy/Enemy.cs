@@ -3,26 +3,23 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     public EnemyManager enemyManager;
-    public Rigidbody rb;
-    public int Health;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
+    public Rigidbody rb;
+    public int health;
+    public float damage;
+    public LayerMask notEnemy;
+
+    protected void Start()
     {
-        
+        enemyManager.EnemyValues.Add(this);
+        enemyManager.EnemyObjects.Add(gameObject);
     }
 
     public void Damage(int damage)
     {
-        Health -= damage;
+        health -= damage;
 
-        if(Health <= 0)
+        if(health <= 0)
         {
             Kill();
         }
