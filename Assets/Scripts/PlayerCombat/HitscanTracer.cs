@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class HitscanTracer : MonoBehaviour
 {
-    public float speed;
+    public float speed = 6f;
     public bool hitSomething;
     public Vector3 target;
 

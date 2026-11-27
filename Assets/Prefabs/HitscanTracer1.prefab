@@ -223,6 +223,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e1b0b8162cf7f44a9ffe9d018564826, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitscanTracer
-  speed: 4
+  speed: 7
   hitSomething: 0
   target: {x: 0, y: 0, z: 0}

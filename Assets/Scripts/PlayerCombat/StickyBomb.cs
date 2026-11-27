@@ -16,14 +16,9 @@ public class StickyBomb : Projectile
     public float fuseLength = 1.5f;
     public float range = 4f;
     public float explodeForce = 800f;
-    public InputAction secondary;
 
     void Start()
     {
-        //assign input for secondary
-        secondary = InputSystem.actions.FindAction("Secondary");
-        secondary.performed += EarlyDetonate;
-
         //expire after fuze runs out
         Invoke(nameof(Expire), fuseLength);
     }
@@ -76,7 +71,7 @@ public class StickyBomb : Projectile
         isStuck = false;
     }
 
-    void EarlyDetonate(InputAction.CallbackContext ctx)
+    public void EarlyDetonate()
     {
         explodeForce *= 1.5f;
         Expire();
@@ -84,8 +79,6 @@ public class StickyBomb : Projectile
 
     protected override void Expire()
     {
-        secondary.performed -= EarlyDetonate;
-
         ExplosionToEnemy(transform.position, range, damage, explodeForce);
         ExplosionToPlayer(transform.position, range, damage, explodeForce * 1.5f, true);
 

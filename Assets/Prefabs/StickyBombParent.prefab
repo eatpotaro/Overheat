@@ -116,7 +116,7 @@ MonoBehaviour:
   parent: {fileID: 1480002584955229522}
   fuseLength: 1.44
   range: 4
-  explodeForce: 800
+  explodeForce: 1200
 --- !u!1 &5923486102610166071
 GameObject:
   m_ObjectHideFlags: 0

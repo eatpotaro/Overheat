@@ -16,7 +16,7 @@ public class Projectile : MonoBehaviour
 
     public virtual void Create(int damage, List<string> args)
     {
-        
+        this.damage = damage;
     }
 
     public void ExplosionToEnemy(Vector3 position, float range, int damage, float force)
@@ -52,6 +52,14 @@ public class Projectile : MonoBehaviour
     public void ExplosionToPlayer(Vector3 position, float range, int damage, float force, bool friendly)
     {
         Rigidbody rb = enemyManager.player;
-        rb.AddExplosionForce(force, position, range, 0.5f);
+        rb.AddExplosionForce(force, position, range, 1f);
+    }
+
+    public void CreateTracer(HitscanTracer tracer, Vector3 start, RaycastHit hit, bool didHit)
+    {
+        //draw line between gun shoot point and hit
+        HitscanTracer hitscanTracer = Instantiate(tracer, start, Quaternion.LookRotation(hit.point - start));
+        hitscanTracer.target = hit.point;
+        hitscanTracer.hitSomething = didHit;
     }
 }

@@ -5,18 +5,7 @@ public class Pistol : Weapon
 {
     public HitscanTracer tracer;
     public ProjectileParent stickyBomb;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        base.Start();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        base.Update();
-    }
+    public StickyBomb currentBomb;
 
     public override void Primary()
     {
@@ -28,7 +17,7 @@ public class Pistol : Weapon
 
         //cast a line from center of player camera forward
         RaycastHit hit;
-        bool didHit = Physics.Raycast(playerCam.position, playerCam.forward, out hit);
+        bool didHit = Physics.Raycast(playerCam.position, playerCam.forward, out hit, 1000f, whatIsNotPlayer);
         if(!didHit)
         {
             hit.point = playerCam.position + playerCam.forward * 1000f;
@@ -51,6 +40,12 @@ public class Pistol : Weapon
 
     public override void Secondary()
     {
+        if(currentBomb != null)
+        {
+            currentBomb.EarlyDetonate();
+            return;
+        }
+
         //do not run if cannot shoot
         if(!isReadySecondary)
         {
@@ -67,6 +62,7 @@ public class Pistol : Weapon
 
         Projectile p = CreateProjectile(stickyBomb, shotPoint.position, (hit.point - shotPoint.position).normalized);
         p.Create(secondaryDamage, new List<string>());
+        currentBomb = (StickyBomb)p;
 
         Recoil(recoilForce * 1.5f, secondaryCooldown);
 

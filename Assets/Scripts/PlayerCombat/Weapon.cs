@@ -23,6 +23,7 @@ public class Weapon : MonoBehaviour
     public float recoilForce = 0.6f;
     public bool equipped;
     public Transform shotPoint;
+    public LayerMask whatIsNotPlayer;
 
     [Header("Damage")]
     public EnemyManager enemyManager;
