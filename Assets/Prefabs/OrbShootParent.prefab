@@ -107,14 +107,14 @@ MonoBehaviour:
   damage: 0
   whatIsNotPlayer:
     serializedVersion: 2
-    m_Bits: 503
+    m_Bits: 375
   whatIsEnemy:
     serializedVersion: 2
     m_Bits: 256
   speed: 0.4
   timeLeft: 1
   decel: 0.01
-  hitscanTracer: {fileID: 1268950771054761582, guid: dd12cb705c6bf8144b476b2bd3aa3129, type: 3}
+  hitscanTracer: {fileID: 1268950771054761582, guid: caf3662637f0df746a99a01d72e13912, type: 3}
 --- !u!1 &5923486102610166071
 GameObject:
   m_ObjectHideFlags: 0

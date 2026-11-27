@@ -70,7 +70,7 @@ public class Shotgun : Weapon
             bool didHit = Physics.Raycast(playerCam.position, direction, out hit);
             if(!didHit)
             {
-                hit.point = playerCam.position + playerCam.forward * 1000f;
+                hit.point = playerCam.position + direction * 10f;
             }
 
             Projectile p = CreateProjectile(orbShoot, shotPoint.position, (hit.point - shotPoint.position).normalized);

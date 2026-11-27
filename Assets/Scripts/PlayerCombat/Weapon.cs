@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class Weapon : MonoBehaviour
 {
@@ -8,12 +9,12 @@ public class Weapon : MonoBehaviour
     public Transform playerCam;
 
     [Header("Position")]
-    private Vector3 targetPosition;
+    protected Vector3 targetPosition;
     public Vector3 activePosition;
     public Vector3 inactivePosition;
-    private float returnSpeed = 6f;
-    private float recoilSpeed = 15f;
-    private float currentSpeed = 6f;
+    public float returnSpeed = 6f;
+    public float recoilSpeed = 15f;
+    protected float currentSpeed = 6f;
 
     [Header("Shooting")]
     public float primaryCooldown;
@@ -24,6 +25,7 @@ public class Weapon : MonoBehaviour
     public bool equipped;
     public Transform shotPoint;
     public LayerMask whatIsNotPlayer;
+    public LayerMask whatIsEnemy;
 
     [Header("Damage")]
     public EnemyManager enemyManager;
@@ -103,6 +105,42 @@ public class Weapon : MonoBehaviour
         equipped = false;
         targetPosition = inactivePosition;
     }
+    public void ExplosionToPlayer(Vector3 position, float range, int damage, float force, bool friendly)
+    {
+        Rigidbody rb = enemyManager.player;
+        rb.AddExplosionForce(force, position, range, 1f);
+    }
+
+    public void ExplosionToEnemy(Vector3 position, float range, int damage, float force)
+    {
+        if(!Physics.CheckSphere(position, range, whatIsEnemy))
+        {
+            return;
+        }
+
+        List<Enemy> enemiesInBlastList = new List<Enemy>(); 
+        List<float> distancesList = new List<float>();
+        
+        for(int i = 0; i < enemyManager.EnemyObjects.Count; i++)
+        {
+            float dist = Vector3.Distance(enemyManager.EnemyValues[i].transform.position, position);
+            if(dist < range)
+            {
+                enemiesInBlastList.Add(enemyManager.EnemyValues[i]);
+                distancesList.Add(dist);
+            }
+        }
+
+        Enemy[] enemiesInBlast = enemiesInBlastList.ToArray();
+        float[] distances = distancesList.ToArray();
+
+        for(int i = 0; i < enemiesInBlast.Length; i++)
+        {
+            enemiesInBlast[i].rb.AddExplosionForce(force, position, range, 0.5f);
+            enemiesInBlast[i].Damage( (int) (Mathf.Max( (float)damage / Mathf.Max(distances[i], 1f), 0f ) ) );
+        }
+    }
+
     public void CreateTracer(HitscanTracer tracer, RaycastHit hit, bool didHit)
     {
         //draw line between gun shoot point and hit

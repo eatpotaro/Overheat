@@ -19,6 +19,27 @@ public class Projectile : MonoBehaviour
         this.damage = damage;
     }
 
+    public List<Enemy> GetEnemyInRange(Vector3 position, float range)
+    {        
+        if(!Physics.CheckSphere(position, range, whatIsEnemy))
+        {
+            return new List<Enemy>();
+        }
+
+        List<Enemy> enemiesInBlastList = new List<Enemy>(); 
+        
+        for(int i = 0; i < enemyManager.EnemyObjects.Count; i++)
+        {
+            float dist = Vector3.Distance(enemyManager.EnemyValues[i].transform.position, position);
+            if(dist < range)
+            {
+                enemiesInBlastList.Add(enemyManager.EnemyValues[i]);
+            }
+        }
+
+        return enemiesInBlastList;
+    }
+
     public void ExplosionToEnemy(Vector3 position, float range, int damage, float force)
     {
         if(!Physics.CheckSphere(position, range, whatIsEnemy))

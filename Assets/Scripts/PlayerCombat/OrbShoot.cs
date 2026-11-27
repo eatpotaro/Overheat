@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using UnityEngine;
 
 public class OrbShoot : Projectile
@@ -100,6 +99,6 @@ public class OrbShoot : Projectile
 
         CreateTracer(hitscanTracer, transform.position, hit, didHit);
 
-        base.Expire();
+        Destroy(transform.parent.gameObject);
     }
 }
