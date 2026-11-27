@@ -6,7 +6,7 @@ public class Enemy : MonoBehaviour
 
     public Rigidbody rb;
     public int health;
-    public float damage;
+    public int damage;
     public LayerMask notEnemy;
 
     protected void Start()
@@ -30,5 +30,15 @@ public class Enemy : MonoBehaviour
         enemyManager.Remove(this.gameObject);
 
         Destroy(gameObject);
+    }    
+
+    public Projectile CreateProjectile(ProjectileParent p, Vector3 pos, Vector3 forward)
+    {
+        Projectile projectile = Instantiate(p, pos, Quaternion.identity).projectile;
+
+        projectile.enemyManager = enemyManager;
+        projectile.transform.forward = forward;
+
+        return projectile;
     }
 }
