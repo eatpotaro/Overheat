@@ -14,8 +14,6 @@ public class FlyEnemy : Enemy
     void Start()
     {
         health = 150;
-    
-        base.Start();
     }
 
     // Update is called once per frame

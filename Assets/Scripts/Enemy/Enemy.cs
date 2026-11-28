@@ -9,7 +9,7 @@ public class Enemy : MonoBehaviour
     public int damage;
     public LayerMask notEnemy;
 
-    protected void Start()
+    protected void Awake()
     {
         enemyManager.EnemyValues.Add(this);
         enemyManager.EnemyObjects.Add(gameObject);
@@ -28,9 +28,8 @@ public class Enemy : MonoBehaviour
     public void Kill()
     {
         enemyManager.Remove(this.gameObject);
-
         Destroy(gameObject);
-    }    
+    }
 
     public Projectile CreateProjectile(ProjectileParent p, Vector3 pos, Vector3 forward)
     {

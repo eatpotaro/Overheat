@@ -23,6 +23,11 @@ public class Fist : Weapon
         base.Start();
     }
 
+    void OnDisable()
+    {
+        punchAction.performed -= CallPunch;        
+    }
+
     new void Update()
     {        
         transform.forward = playerCam.forward;
@@ -51,7 +56,7 @@ public class Fist : Weapon
     public override void Recoil(float force, float cooldown)
     {
         //move back a lil bit
-        targetPosition = activePosition + (Vector3.forward * recoilForce);
+        targetPosition = activePosition + (pivotPoint.localRotation * Vector3.forward * recoilForce);
         currentSpeed = recoilSpeed;
 
         //reset position after half cooldown time

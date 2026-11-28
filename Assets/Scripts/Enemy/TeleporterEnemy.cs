@@ -16,7 +16,6 @@ public class TeleporterEnemy : Enemy
     {
         health = 150;
         canTeleport = true;
-        base.Start();
     }
 
     // Update is called once per frame

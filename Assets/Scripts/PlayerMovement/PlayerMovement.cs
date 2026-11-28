@@ -13,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
         Dashing,
         Wallrunning
     }
+    public PlayerHeat heat;
 
     [Header("Running")]
     private InputAction moveInput;
@@ -54,9 +55,6 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 wallForward;
     private Vector3 wallNormal;
 
-    [Header("DEBUG")]
-    public bool DEBUGTESTFLAG;
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -74,6 +72,18 @@ public class PlayerMovement : MonoBehaviour
 
         dashAction.started += StartDash;
         dashAction.canceled += EndDash;
+    }
+
+    void OnDisable()
+    {
+        jumpAction.started -= StartJump;
+        jumpAction.canceled -= EndJump;
+
+        slideAction.started -= StartSlide;
+        slideAction.canceled -= EndSlide;
+
+        dashAction.started -= StartDash;
+        dashAction.canceled -= EndDash;
     }
 
     // Update is called once per frame
@@ -327,7 +337,7 @@ public class PlayerMovement : MonoBehaviour
         {
             state = MoveState.Wallrunning;
         }
-        else if(isDashing)
+        else if(isDashing && heat.IsHalf())
         {
             state = MoveState.Dashing;
         }

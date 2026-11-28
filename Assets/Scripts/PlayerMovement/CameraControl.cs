@@ -12,7 +12,6 @@ public class CameraControl : MonoBehaviour
     public Transform Camera;
 
     [Header("Camera Controls")]
-    
     private InputAction pauseInput;
 
 
@@ -28,6 +27,11 @@ public class CameraControl : MonoBehaviour
         //sets cursor to be locked in center and invisible
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    void OnDisable()
+    {
+        pauseInput.started -= Pause;
     }
 
     // Update is called once per frame

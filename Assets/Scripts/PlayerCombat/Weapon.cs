@@ -45,7 +45,8 @@ public class Weapon : MonoBehaviour
             lookAt = transform.position + Vector3.down;    
         }
 
-        transform.forward = Vector3.Lerp(transform.forward, (lookAt - transform.position).normalized, Time.deltaTime * 9f);
+        transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.LookRotation((lookAt - transform.position).normalized, playerCam.up), Time.deltaTime * 9f);
+
         transform.localPosition = Vector3.Lerp(transform.localPosition, targetPosition, Time.deltaTime * currentSpeed);
     }
 
@@ -76,7 +77,7 @@ public class Weapon : MonoBehaviour
     public virtual void Recoil(float force, float cooldown)
     {
         //move back a lil bit
-        targetPosition = activePosition - (Vector3.forward * Random.Range(0.8f, 1f) * recoilForce);
+        targetPosition = activePosition - (pivotPoint.localRotation * Vector3.forward * recoilForce);
         currentSpeed = recoilSpeed;
 
         //reset position after half cooldown time

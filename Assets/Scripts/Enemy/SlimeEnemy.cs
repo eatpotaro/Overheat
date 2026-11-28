@@ -12,8 +12,6 @@ public class SlimeEnemy : Enemy
     void Start()
     {
         health = 100;
-    
-        base.Start();
     }
 
     // Update is called once per frame

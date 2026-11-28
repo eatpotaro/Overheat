@@ -42,6 +42,16 @@ public class WeaponManager : MonoBehaviour
         Eqiup3.started += EquipWeapon3;
     }
 
+    void OnDisable()
+    {
+        Primary.started -= DoPrimary;
+        Secondary.started -= DoSecondary;
+
+        Eqiup1.started -= EquipWeapon1;
+        Eqiup2.started -= EquipWeapon2;
+        Eqiup3.started -= EquipWeapon3;
+    }
+
     void FixedUpdate()
     {
         //return if no selected weapon

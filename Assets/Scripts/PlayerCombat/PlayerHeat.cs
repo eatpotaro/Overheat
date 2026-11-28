@@ -1,10 +1,23 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerHeat : MonoBehaviour
 {
     public PlayerMovement pm;
-    private float heat = 0;
-    private float maxHeat = 100;
+    [Range(0, 100)]
+    public float heat = 0;
+    public float maxHeat = 100;
+    public Slider thermometer;
+    public Image fill;
+    public Color lowTempColour;
+    public Color highTempColour;
+    public float heatLossRate;
+    public float dashHeatGainRate;
+    public float dashFlatGain;
+    public PlayerMovement.MoveState prevState;
+    public bool isDead = false;
+    public MonoBehaviour[] behavioursToDisableOnDeath;
 
     void Start()
     {
@@ -14,5 +27,46 @@ public class PlayerHeat : MonoBehaviour
     public void Damage(float heatIncrease)
     {
         heat += heatIncrease;
+    }
+
+    void Update()
+    {
+        thermometer.value = Mathf.Lerp(thermometer.value, heat / maxHeat, Time.deltaTime * 12f);
+        fill.color = Color.Lerp(lowTempColour, highTempColour, thermometer.value);
+    }
+
+    void FixedUpdate()
+    {
+        if(heat >= maxHeat)
+        {
+            foreach(MonoBehaviour mb in behavioursToDisableOnDeath)
+            {
+                mb.enabled = false;
+            }
+            isDead = true;
+        }
+
+        if(pm.state == PlayerMovement.MoveState.Dashing)
+        {
+            if(prevState != pm.state)
+            {
+                heat += dashFlatGain;
+            }
+            heat += dashHeatGainRate;
+        }
+
+        heat -= heatLossRate * pm.PlayerRB.linearVelocity.magnitude;
+
+        prevState = pm.state;
+    }
+
+    public bool IsHalf()
+    {
+        return heat < (maxHeat / 2);
+    }
+
+    public bool IsThreeQuarts()
+    {
+        return heat < ((maxHeat * 3) / 4);
     }
 }

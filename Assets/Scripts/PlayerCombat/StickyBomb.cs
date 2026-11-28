@@ -73,7 +73,6 @@ public class StickyBomb : Projectile
 
     public void EarlyDetonate()
     {
-        explodeForce *= 1.5f;
         Expire();
     }
 
