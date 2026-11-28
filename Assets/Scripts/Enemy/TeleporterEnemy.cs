@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Diagnostics;
 
 public class TeleporterEnemy : Enemy
 {
@@ -10,6 +11,7 @@ public class TeleporterEnemy : Enemy
     private Vector3 target;
     private Vector3 direction;
     private bool canTeleport;
+    public Transform teleportVFX;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -34,7 +36,7 @@ public class TeleporterEnemy : Enemy
         direction = (target - transform.position).normalized;
 
         //if not looking at the player then return;
-        if(Vector3.Angle(Vector3.Scale(-transform.up, new Vector3(1f, 0f, 1f)).normalized, direction.normalized) > 60f)
+        if(Vector3.Angle(Vector3.Scale(transform.right, new Vector3(1f, 1f, 1f)).normalized, direction.normalized) > 60f)
         {
             return;
         }
@@ -76,29 +78,63 @@ public class TeleporterEnemy : Enemy
         }
         else if(canTeleport)
         {
-            //telport if too close
-            Vector3 newpos = transform.position + new Vector3(Random.Range(-10f, 10f), Random.Range(-10f, 10f), Random.Range(-10f, 10f));
-            RaycastHit hit2;
-            if(Physics.Raycast(transform.position, direction, out hit2, 1000f, notEnemy))
-            {
-                if(hit2.transform.gameObject != enemyManager.player.gameObject)
-                {
-                    rb.linearVelocity = Vector3.zero;
-                    newpos = transform.position;
-                }
-                else
-                {
-                    transform.position = newpos;
-                    canTeleport = false;
-                    Invoke(nameof(ResetTeleport), 2f);
-                }
-            }
+            Teleport();
         }
 
         //look at player
         transform.right = direction;
     }
+    void Teleport()
+    {
+        //spawn teleport vfx
+        Instantiate(teleportVFX, transform.position, Quaternion.identity);
 
+        //telport if too close
+        Vector3 newpos = transform.position + new Vector3(Random.Range(-10f, 10f), Random.Range(-10f, 10f), Random.Range(-10f, 10f));
+        Vector3 newDirec = (target - newpos).normalized;
+
+        RaycastHit hit;
+        RaycastHit hit2;
+
+        //if looking at player
+        if(Physics.Raycast(transform.position, direction, out hit2, 1000f, notEnemy))
+        {
+            //prevent teleporting into the floor
+            //send ray from hit point to self
+            if(Physics.Raycast(newpos, newDirec, out hit , 1000f, notEnemy))
+            {
+                //if doesnt hit player dont teleport
+                if(hit.transform.gameObject != enemyManager.player.gameObject)
+                {
+                    rb.linearVelocity = Vector3.zero;
+                    newpos = transform.position;
+                    return;
+                }
+            }            
+            if(Physics.Raycast(hit.point, -newDirec, out hit , 1000f))
+            {
+                //if doesnt hit self dont teleport
+                if(hit.transform.gameObject != gameObject)
+                {
+                    rb.linearVelocity = Vector3.zero;
+                    newpos = transform.position;
+                    return;
+                }
+            }
+
+            if(hit2.transform.gameObject != enemyManager.player.gameObject)
+            {
+                rb.linearVelocity = Vector3.zero;
+                newpos = transform.position;
+            }
+            else
+            {
+                transform.position = newpos;
+                canTeleport = false;
+                Invoke(nameof(ResetTeleport), 2f);
+            }
+        }
+    }
     void Wakup()
     {
         awake = true;

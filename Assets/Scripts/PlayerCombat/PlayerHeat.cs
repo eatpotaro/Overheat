@@ -39,11 +39,7 @@ public class PlayerHeat : MonoBehaviour
     {
         if(heat >= maxHeat)
         {
-            foreach(MonoBehaviour mb in behavioursToDisableOnDeath)
-            {
-                mb.enabled = false;
-            }
-            isDead = true;
+            KillPlayer();
         }
 
         if(pm.state == PlayerMovement.MoveState.Dashing)
@@ -58,6 +54,18 @@ public class PlayerHeat : MonoBehaviour
         heat -= heatLossRate * pm.PlayerRB.linearVelocity.magnitude;
 
         prevState = pm.state;
+    }
+
+    public void KillPlayer()
+    {
+        foreach(MonoBehaviour mb in behavioursToDisableOnDeath)
+        {
+            mb.enabled = false;
+        }
+        isDead = true;
+
+        heat = 9999999f;
+        pm.PlayerRB.linearVelocity = Vector3.Scale(pm.PlayerRB.linearVelocity, new Vector3(0.9f, 1f, 0.9f));
     }
 
     public bool IsHalf()

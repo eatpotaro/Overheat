@@ -108,11 +108,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlyEnemy
   enemyManager: {fileID: 0}
   rb: {fileID: 8816931648343548244}
-  health: 150
+  health: 350
   damage: 20
   notEnemy:
     serializedVersion: 2
     m_Bits: 255
+  damageVFX: {fileID: 9000463372865657830, guid: 013b3cebe72b892408d47b01cca22618, type: 3}
+  deathVFX: {fileID: 9000463372865657830, guid: 8ba43005c40802045aae0e65e755a917, type: 3}
   awake: 0
   attackrate: 1
   speed: 3

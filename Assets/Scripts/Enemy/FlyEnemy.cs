@@ -32,7 +32,7 @@ public class FlyEnemy : Enemy
         direction = (target - transform.position).normalized;
 
         //if not looking at the player then return;
-        if(Vector3.Angle(Vector3.Scale(-transform.up, new Vector3(1f, 1f, 1f)).normalized, direction.normalized) > 60f)
+        if(Vector3.Angle(transform.right, direction.normalized) > 60f)
         {
             return;
         }

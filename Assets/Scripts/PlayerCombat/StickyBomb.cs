@@ -16,6 +16,7 @@ public class StickyBomb : Projectile
     public float fuseLength = 1.5f;
     public float range = 4f;
     public float explodeForce = 800f;
+    public Transform explosionVFX;
 
     void Start()
     {
@@ -80,6 +81,8 @@ public class StickyBomb : Projectile
     {
         ExplosionToEnemy(transform.position, range, damage, explodeForce);
         ExplosionToPlayer(transform.position, range, damage, explodeForce * 1.5f, true);
+
+        Instantiate(explosionVFX, transform.position, Quaternion.identity);
 
         Destroy(parent.gameObject);
     }

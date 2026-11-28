@@ -313,11 +313,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SlimeEnemy
   enemyManager: {fileID: 0}
   rb: {fileID: 4280574476632886233}
-  health: 100
+  health: 200
   damage: 20
   notEnemy:
     serializedVersion: 2
     m_Bits: 255
+  damageVFX: {fileID: 3846780824591402485, guid: d39ad9072c61a09489377ed907820d02, type: 3}
+  deathVFX: {fileID: 3846780824591402485, guid: 31b83d0ec37aee3438affc0157bb72e5, type: 3}
   awake: 0
   attackrate: 1
   jumpForce: 10

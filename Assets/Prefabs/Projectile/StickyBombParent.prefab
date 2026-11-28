@@ -33,6 +33,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4415120048796812168}
+  - {fileID: 5486320937578776908}
   m_Father: {fileID: 1480002584955229522}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3220719824030456758
@@ -117,6 +118,7 @@ MonoBehaviour:
   fuseLength: 1.44
   range: 4
   explodeForce: 1200
+  explosionVFX: {fileID: 1647420416307862002, guid: 25155d30509877d4eaaeb9e58cc6dd01, type: 3}
 --- !u!1 &5923486102610166071
 GameObject:
   m_ObjectHideFlags: 0
@@ -314,3 +316,65 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
+--- !u!1001 &4818493995549365707
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4965942043485673145}
+    m_Modifications:
+    - target: {fileID: 1080275746426543239, guid: b344b7e3ba0468345985e0b9208cdd9a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1080275746426543239, guid: b344b7e3ba0468345985e0b9208cdd9a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1080275746426543239, guid: b344b7e3ba0468345985e0b9208cdd9a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1080275746426543239, guid: b344b7e3ba0468345985e0b9208cdd9a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1080275746426543239, guid: b344b7e3ba0468345985e0b9208cdd9a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1080275746426543239, guid: b344b7e3ba0468345985e0b9208cdd9a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1080275746426543239, guid: b344b7e3ba0468345985e0b9208cdd9a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1080275746426543239, guid: b344b7e3ba0468345985e0b9208cdd9a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 1080275746426543239, guid: b344b7e3ba0468345985e0b9208cdd9a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1080275746426543239, guid: b344b7e3ba0468345985e0b9208cdd9a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2098283336827415463, guid: b344b7e3ba0468345985e0b9208cdd9a, type: 3}
+      propertyPath: m_Name
+      value: ExplosionSpray
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b344b7e3ba0468345985e0b9208cdd9a, type: 3}
+--- !u!4 &5486320937578776908 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1080275746426543239, guid: b344b7e3ba0468345985e0b9208cdd9a, type: 3}
+  m_PrefabInstance: {fileID: 4818493995549365707}
+  m_PrefabAsset: {fileID: 0}
