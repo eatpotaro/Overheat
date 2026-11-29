@@ -2622,7 +2622,7 @@ MonoBehaviour:
     m_Bits: 0
   enemyManager: {fileID: 4261135435245007902}
   primaryDamage: 40
-  secondaryDamage: 150
+  secondaryDamage: 175
   heat: {fileID: 4891198961876813409}
   tracer: {fileID: 1268950771054761582, guid: 9f954c0eac6ebfc4bac9c65085ea3463, type: 3}
   stickyBomb: {fileID: 7965006435122429953, guid: 0f330e5a494535441b1876c6b87b44b0, type: 3}
@@ -5174,12 +5174,12 @@ MonoBehaviour:
     m_Bits: 0
   enemyManager: {fileID: 4261135435245007902}
   primaryDamage: 8
-  secondaryDamage: 8
+  secondaryDamage: 14
   heat: {fileID: 4891198961876813409}
   tracer: {fileID: 1268950771054761582, guid: 029fddfcb8498cb4da64858bf698203c, type: 3}
   orbShoot: {fileID: 7965006435122429953, guid: b91c5b9df38d51b4e92f16d739b60c45, type: 3}
   numShots: 15
-  numShotsSecondary: 10
+  numShotsSecondary: 12
 --- !u!1 &8296866423795724213
 GameObject:
   m_ObjectHideFlags: 0

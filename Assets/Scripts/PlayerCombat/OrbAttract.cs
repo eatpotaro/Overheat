@@ -39,6 +39,7 @@ public class OrbAttract : Projectile
         foreach(Enemy e in enemiesInRange)
         {
             e.rb.AddForce((transform.position - e.transform.position).normalized * attractForce, ForceMode.Force);
+            e.Damage(1);
         }
 
         //increase size
@@ -70,7 +71,7 @@ public class OrbAttract : Projectile
     protected override void Expire()
     {
         //explode
-        ExplosionToEnemy(transform.position, range, damage * 10, attractForce * 25f);
+        ExplosionToEnemy(transform.position, range, damage * 20, attractForce * 25f);
 
         //spawn death vfx
         Instantiate(deathVFX, transform.position, Quaternion.identity);
