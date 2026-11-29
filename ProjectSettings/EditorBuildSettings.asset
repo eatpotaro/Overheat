@@ -8,11 +8,14 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/TestScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Overheat.unity
     guid: c0af7f5ae76234440906b5b3753fcea8
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Elevator.unity
     guid: 81dcd34b8cbd24b44b238265b92643b5
+  - enabled: 1
+    path: Assets/Scenes/To The Surface.unity
+    guid: 4623ae8c9b022c2419e73ae697b82f4e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

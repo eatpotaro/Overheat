@@ -2734,7 +2734,7 @@ Material:
     - _ColorMask: 15
     - _CullMode: 0
     - _Diffuse: 0.5
-    - _FaceDilate: -1
+    - _FaceDilate: 0.39
     - _FaceUVSpeedX: 0
     - _FaceUVSpeedY: 0
     - _GlowInner: 0.05
@@ -2748,12 +2748,12 @@ Material:
     - _OutlineSoftness: 0.011
     - _OutlineUVSpeedX: 0
     - _OutlineUVSpeedY: 0
-    - _OutlineWidth: 0.805
+    - _OutlineWidth: 0.557
     - _PerspectiveFilter: 0.875
     - _Reflectivity: 10
-    - _ScaleRatioA: 0.8333333
-    - _ScaleRatioB: 1.5104166
-    - _ScaleRatioC: 1.5104166
+    - _ScaleRatioA: 0.7274844
+    - _ScaleRatioB: 0.35208336
+    - _ScaleRatioC: 0.35208336
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0
