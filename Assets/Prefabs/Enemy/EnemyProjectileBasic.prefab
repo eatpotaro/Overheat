@@ -116,7 +116,7 @@ MonoBehaviour:
     m_Bits: 0
   friendly: 0
   rb: {fileID: 4642795793870252557}
-  speed: 40
+  speed: 60
 --- !u!135 &5511179948100540873
 SphereCollider:
   m_ObjectHideFlags: 0

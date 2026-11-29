@@ -1,11 +1,9 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class PlayerHeat : MonoBehaviour
 {
     public PlayerMovement pm;
-    [Range(0, 100)]
     public float heat = 0;
     public float maxHeat = 100;
     public Slider thermometer;
@@ -18,6 +16,7 @@ public class PlayerHeat : MonoBehaviour
     public PlayerMovement.MoveState prevState;
     public bool isDead = false;
     public MonoBehaviour[] behavioursToDisableOnDeath;
+    public Transform deathVFX;
 
     void Start()
     {
@@ -31,6 +30,7 @@ public class PlayerHeat : MonoBehaviour
 
     void Update()
     {
+        heat = Mathf.Clamp(heat, 0f, 100f);
         thermometer.value = Mathf.Lerp(thermometer.value, heat / maxHeat, Time.deltaTime * 12f);
         fill.color = Color.Lerp(lowTempColour, highTempColour, thermometer.value);
     }
@@ -58,6 +58,8 @@ public class PlayerHeat : MonoBehaviour
 
     public void KillPlayer()
     {
+        Instantiate(deathVFX, transform.position, Quaternion.identity);
+
         foreach(MonoBehaviour mb in behavioursToDisableOnDeath)
         {
             mb.enabled = false;
@@ -74,6 +76,11 @@ public class PlayerHeat : MonoBehaviour
     }
 
     public bool IsThreeQuarts()
+    {
+        return heat < ((maxHeat * 3) / 4);
+    }
+
+    public bool IsNinety()
     {
         return heat < ((maxHeat * 3) / 4);
     }

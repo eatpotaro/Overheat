@@ -77,7 +77,8 @@ public class Projectile : MonoBehaviour
     public void ExplosionToPlayer(Vector3 position, float range, int damage, float force, bool friendly)
     {
         Rigidbody rb = enemyManager.player;
-        rb.AddExplosionForce(force, position, range, 1f);
+        rb.AddExplosionForce(force, position, range, 0);
+        rb.AddExplosionForce(force, new Vector3(position.x, rb.transform.position.y, position.z), range, 0);
     }
 
     public void CreateTracer(HitscanTracer tracer, Vector3 start, RaycastHit hit, bool didHit)

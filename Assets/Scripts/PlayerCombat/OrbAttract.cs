@@ -6,7 +6,7 @@ public class OrbAttract : Projectile
     [Header("Movement")]
     public float speed = 0.3f;
     public float timeLeft = 10f;
-    public float attractForce = 5f;
+    public float attractForce = 25f;
     public float range;
 
     [Header("Shooting")]

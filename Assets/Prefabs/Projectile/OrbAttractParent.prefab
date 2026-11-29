@@ -113,7 +113,7 @@ MonoBehaviour:
     m_Bits: 256
   speed: 0.2
   timeLeft: 10
-  attractForce: 10
+  attractForce: 25
   range: 10
   hitscanTracer: {fileID: 1268950771054761582, guid: dd12cb705c6bf8144b476b2bd3aa3129, type: 3}
 --- !u!1 &5923486102610166071

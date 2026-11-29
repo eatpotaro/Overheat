@@ -32,6 +32,9 @@ public class Weapon : MonoBehaviour
     public int primaryDamage;
     public int secondaryDamage;
 
+    [Header("Heat")]
+    public PlayerHeat heat;
+
     protected void Start()
     {
         targetPosition = inactivePosition;        
@@ -73,6 +76,8 @@ public class Weapon : MonoBehaviour
         {
             return;
         }
+
+        heat.Damage(10f);
 
         isReadyPrimary = false;
         isReadySecondary = false;

@@ -92,7 +92,7 @@ public class CameraEffects : MonoBehaviour
 
         playerCam.transform.rotation = Quaternion.Euler(rotation.x, rotation.y, Mathf.Lerp(rotation.z, rotation.z > 180 ? (360 + targetAngle) : targetAngle, Time.deltaTime * 3f));
         playerCam.fieldOfView = Mathf.Lerp(playerCam.fieldOfView, targetFOV, Time.deltaTime * 3f);
-        playerCam.transform.localPosition = new Vector3(transform.localPosition.x, Mathf.Lerp(transform.localPosition.y, targetHeight, Time.deltaTime * 3f), transform.localPosition.z);
+        playerCam.transform.localPosition = new Vector3(transform.localPosition.x, Mathf.Lerp(transform.localPosition.y, targetHeight, Time.deltaTime * 9f), transform.localPosition.z);
     }
 
     void ResetAngle()

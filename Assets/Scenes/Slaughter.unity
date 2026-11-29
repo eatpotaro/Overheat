@@ -9010,7 +9010,7 @@ Transform:
   m_GameObject: {fileID: 914490864}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -111, y: -2, z: 84.5}
+  m_LocalPosition: {x: -111.5, y: -2, z: 84.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -25921,13 +25921,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 8733076621867914980}
+        m_TargetAssemblyTypeName: GameMan, Assembly-CSharp
+        m_MethodName: Exit
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -27125,6 +27125,7 @@ MonoBehaviour:
   enemyManager: {fileID: 1589393295597610791}
   primaryDamage: 8
   secondaryDamage: 8
+  heat: {fileID: 3366428407094528018}
   tracer: {fileID: 1268950771054761582, guid: 029fddfcb8498cb4da64858bf698203c, type: 3}
   orbShoot: {fileID: 7965006435122429953, guid: b91c5b9df38d51b4e92f16d739b60c45, type: 3}
   numShots: 15
@@ -29862,6 +29863,7 @@ MonoBehaviour:
   - {fileID: 5428436319384308814}
   - {fileID: 2062275989646056729}
   - {fileID: 7094246018771986901}
+  deathVFX: {fileID: 1647420416307862002, guid: 25155d30509877d4eaaeb9e58cc6dd01, type: 3}
 --- !u!33 &3439567934805779222
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -32274,7 +32276,7 @@ Transform:
   m_GameObject: {fileID: 2328068074354028401}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.25064, y: 19.999998, z: -23.967394}
+  m_LocalPosition: {x: 6.25064, y: 22, z: -23.967394}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -33318,6 +33320,7 @@ MonoBehaviour:
   enemyManager: {fileID: 1589393295597610791}
   primaryDamage: 40
   secondaryDamage: 150
+  heat: {fileID: 3366428407094528018}
   tracer: {fileID: 1268950771054761582, guid: 9f954c0eac6ebfc4bac9c65085ea3463, type: 3}
   stickyBomb: {fileID: 7965006435122429953, guid: 0f330e5a494535441b1876c6b87b44b0, type: 3}
   currentBomb: {fileID: 0}
@@ -35134,6 +35137,7 @@ MonoBehaviour:
   enemyManager: {fileID: 1589393295597610791}
   primaryDamage: 100
   secondaryDamage: 12
+  heat: {fileID: 3366428407094528018}
   tracer: {fileID: 1268950771054761582, guid: dd12cb705c6bf8144b476b2bd3aa3129, type: 3}
   primaryHitForce: 95
   orbAttract: {fileID: 7965006435122429953, guid: 5e9537c5f8b6e2a499762ba6964c89c7, type: 3}
@@ -35234,6 +35238,7 @@ MonoBehaviour:
   enemyManager: {fileID: 1589393295597610791}
   primaryDamage: 35
   secondaryDamage: 0
+  heat: {fileID: 0}
   range: 2.4
   force: 800
   explosionPoint: {fileID: 1880405437710731097}

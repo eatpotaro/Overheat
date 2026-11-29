@@ -80,7 +80,7 @@ public class StickyBomb : Projectile
     protected override void Expire()
     {
         ExplosionToEnemy(transform.position, range, damage, explodeForce);
-        ExplosionToPlayer(transform.position, range, damage, explodeForce * 1.5f, true);
+        ExplosionToPlayer(transform.position, range * 1.5f, damage, explodeForce * 1.5f, true);
 
         Instantiate(explosionVFX, transform.position, Quaternion.identity);
 
