@@ -40,6 +40,11 @@ public class Weapon : MonoBehaviour
     // Update is called once per frame
     protected void Update()
     {
+        if(Time.timeScale == 0)
+        {
+            return;
+        }
+
         if(!equipped)
         {
             lookAt = transform.position + Vector3.down;    

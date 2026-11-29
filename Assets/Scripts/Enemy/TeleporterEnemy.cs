@@ -4,7 +4,6 @@ using System.Diagnostics;
 
 public class TeleporterEnemy : Enemy
 {
-    public bool awake;
     public float attackrate;
     public float speed;
     public ProjectileParent projectile;
@@ -24,7 +23,7 @@ public class TeleporterEnemy : Enemy
     void FixedUpdate()
     {
         //if awake, do movement
-        if(awake)
+        if(isAwake)
         {
             Movement();
         }
@@ -52,7 +51,7 @@ public class TeleporterEnemy : Enemy
         }
 
         //in line of sight and looking at, so start attacking
-        if(!awake)
+        if(!isAwake)
         {
             Wakup();
         }
@@ -137,14 +136,14 @@ public class TeleporterEnemy : Enemy
     }
     void Wakup()
     {
-        awake = true;
+        isAwake = true;
 
         Invoke(nameof(Attack), attackrate * Random.Range(1f, 2f));
     }
 
     void Attack()
     {
-        if(!awake)
+        if(!isAwake)
         {
             return;
         }

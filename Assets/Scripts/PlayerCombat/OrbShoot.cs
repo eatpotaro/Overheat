@@ -27,6 +27,11 @@ public class OrbShoot : Projectile
 
     void Update()
     {
+        if(Time.timeScale == 0)
+        {
+            return;
+        }
+
         //move forward
         transform.position += transform.forward * speed * Time.deltaTime * 60f;
         speed = Mathf.Lerp(speed, 0f, decel * Time.deltaTime * 60f);

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class CameraControl : MonoBehaviour
 {
@@ -14,6 +15,12 @@ public class CameraControl : MonoBehaviour
     [Header("Camera Controls")]
     private InputAction pauseInput;
 
+    [Header("UI")]
+    public InputActionAsset inputActions;
+    public bool isPaused = false;
+    public RectTransform panel;
+    public Vector3 defaultPos;
+    public Vector3 pausePos;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -27,16 +34,30 @@ public class CameraControl : MonoBehaviour
         //sets cursor to be locked in center and invisible
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
+        isPaused = false;
     }
 
     void OnDisable()
     {
+        Cursor.lockState = CursorLockMode.Locked;
+        isPaused = false;   
+        Time.timeScale = 1;
+        inputActions.FindActionMap("Player").Enable();
+        Cursor.visible = false;
+
         pauseInput.started -= Pause;
     }
 
     // Update is called once per frame
     void Update()
     {
+        panel.position = Vector3.Lerp(panel.position, isPaused ? pausePos : defaultPos, 0.1f);
+
+        if(Time.timeScale == 0)
+        {
+            return; 
+        }
+
         //if cursor is not locked, do not move camera
         if(Cursor.lockState == CursorLockMode.None)
         {
@@ -63,11 +84,28 @@ public class CameraControl : MonoBehaviour
     {
         if(Cursor.lockState == CursorLockMode.None)
         {
-            Cursor.lockState = CursorLockMode.Locked;   
+            Cursor.lockState = CursorLockMode.Locked;
+            isPaused = false;   
+            Time.timeScale = 1;
+            inputActions.FindActionMap("Player").Enable();
+            Cursor.visible = false; 
         }
         else
         {
             Cursor.lockState = CursorLockMode.None;   
+            isPaused = true;
+            Time.timeScale = 0;
+            inputActions.FindActionMap("Player").Disable();
+            Cursor.visible = true;
         }
+    }
+
+    public void Unpause()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        isPaused = false;   
+        Time.timeScale = 1;
+        inputActions.FindActionMap("Player").Enable();
+        Cursor.visible = false;
     }
 }

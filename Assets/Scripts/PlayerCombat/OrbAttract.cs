@@ -25,6 +25,11 @@ public class OrbAttract : Projectile
 
     void Update()
     {
+        if(Time.timeScale == 0)
+        {
+            return;
+        }
+        
         //move forward
         transform.position += transform.forward * speed * Time.deltaTime * 60f;
 

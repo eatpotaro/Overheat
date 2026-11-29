@@ -30,6 +30,11 @@ public class Fist : Weapon
 
     new void Update()
     {        
+        if(Time.timeScale == 0)
+        {
+            return;
+        }
+
         transform.forward = playerCam.forward;
         transform.localPosition = Vector3.Lerp(transform.localPosition, targetPosition, Time.deltaTime * currentSpeed);
 

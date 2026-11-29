@@ -4,7 +4,6 @@ using UnityEngine;
 public class SlimeEnemy : Enemy
 {
     private bool attacking;
-    public bool awake;
     public float attackrate;
     public float jumpForce;
 
@@ -22,7 +21,7 @@ public class SlimeEnemy : Enemy
         Vector3 direction = Vector3.Scale((target - transform.position).normalized, new Vector3(1f, 0f, 1f));
 
         //if not looking at the player then return;
-        if(Vector3.Angle(Vector3.Scale(transform.forward, new Vector3(1f, 0f, 1f)).normalized, direction.normalized) > 60f && !awake)
+        if(Vector3.Angle(Vector3.Scale(transform.forward, new Vector3(1f, 0f, 1f)).normalized, direction.normalized) > 60f && !isAwake)
         {
             return;
         }
@@ -38,7 +37,7 @@ public class SlimeEnemy : Enemy
         }
 
         //in line of sight and looking at, so start attacking
-        if(!awake)
+        if(!isAwake)
         {
             Wakup();
         }
@@ -46,7 +45,7 @@ public class SlimeEnemy : Enemy
 
     void Wakup()
     {
-        awake = true;
+        isAwake = true;
 
         Invoke(nameof(Attack), attackrate * Random.Range(1f, 2f));
     }
@@ -67,7 +66,7 @@ public class SlimeEnemy : Enemy
 
     void Attack()
     {
-        if(!awake)
+        if(!isAwake)
         {
             return;
         }

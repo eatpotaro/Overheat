@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -57,5 +56,25 @@ public class GameMan : MonoBehaviour
             //load current scene again
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);            
         }
+    }
+
+    public void Reset()
+    {
+        //called when retrying level
+        //reset unsavedKilledenemyid as have not reached checkpoint
+        unSavedKilledEnemyID = new List<int>();
+
+        //set killsavedenemy to true so will kill the enemies when level starts
+        killSavedEnemy = true;
+        
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void Exit()
+    {
+        //todo rewrite to make it just exit to main menu
+        savedKilledEnemyID = new List<int>();
+        unSavedKilledEnemyID = new List<int>();
+        Application.Quit();
     }
 }

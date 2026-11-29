@@ -111,7 +111,7 @@ MonoBehaviour:
   whatIsEnemy:
     serializedVersion: 2
     m_Bits: 256
-  speed: 0.4
+  speed: 0.004
   timeLeft: 1
   decel: 0.01
   hitscanTracer: {fileID: 1268950771054761582, guid: caf3662637f0df746a99a01d72e13912, type: 3}

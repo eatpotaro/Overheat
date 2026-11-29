@@ -11,6 +11,7 @@ public class Enemy : MonoBehaviour
     public Transform damageVFX;
     public Transform deathVFX;
     private bool isDead = false;
+    public bool isAwake;
 
     protected void Awake()
     {
@@ -24,6 +25,8 @@ public class Enemy : MonoBehaviour
         {
             return;
         }
+
+        isAwake = true;
 
         health -= damage;
 

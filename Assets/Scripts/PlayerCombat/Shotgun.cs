@@ -24,7 +24,7 @@ public class Shotgun : Weapon
         for(int i = 0; i < numShots; i++)
         {
             //create a direction with a 15 degree spread
-            Vector3 direction = Quaternion.Euler(Random.Range(-7f, 7f), Random.Range(-7f, 7f), 0f) * playerCam.forward;
+            Vector3 direction = Quaternion.Euler(Random.Range(-7f, 7f), Random.Range(-7f, 7f), Random.Range(-7f, 7f)) * playerCam.forward;
 
             //cast a line from center of player camera forward
             RaycastHit hit;

@@ -327,6 +327,11 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        if(Time.timeScale == 0)
+        {
+            return;
+        }
+
         //read value of input
         moveValue = moveInput.ReadValue<Vector2>();
         
