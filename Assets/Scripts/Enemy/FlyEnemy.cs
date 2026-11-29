@@ -69,7 +69,7 @@ public class FlyEnemy : Enemy
         //if far away, move to player
         if(Vector3.Distance(target, transform.position) > 20f)
         {
-            rb.linearVelocity = direction * speed;
+            rb.AddForce(direction * speed);
         }
 
         //look at player

@@ -35,7 +35,7 @@ public class Weapon : MonoBehaviour
     [Header("Heat")]
     public PlayerHeat heat;
 
-    protected void Start()
+    protected void Awake()
     {
         targetPosition = inactivePosition;        
     }

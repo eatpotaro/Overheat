@@ -8,10 +8,6 @@ public class Shotgun : Weapon
     public int numShots = 15;
     public int numShotsSecondary = 10;
 
-    void Start()
-    {
-        base.Start();
-    }
     public override void Primary()
     {
         //if cannot shoot, return

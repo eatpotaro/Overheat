@@ -116,12 +116,12 @@ public class PlayerMovement : MonoBehaviour
         leftWall = Physics.Raycast(transform.position, -PlayerCamParent.right, out leftWallHit, wallCheckDist, GroundLayer);
 
         //make sure to not wallrun on walls that are wrongly angled
-        if(rightWall && ((Vector3.Angle(Vector2.up, rightWallHit.normal) % 180f) < 65f || (Vector3.Angle(Vector2.up, rightWallHit.normal) % 180f) > 125f))
+        if(rightWall && ((Vector3.Angle(Vector2.up, rightWallHit.normal) % 180f) < 55f || (Vector3.Angle(Vector2.up, rightWallHit.normal) % 180f) > 125f))
         {
             rightWall = false;
         } 
         
-        if(leftWall && ((Vector3.Angle(Vector2.up, leftWallHit.normal) % 180f) < 80f || (Vector3.Angle(Vector2.up, leftWallHit.normal) % 180f) > 125f))
+        if(leftWall && ((Vector3.Angle(Vector2.up, leftWallHit.normal) % 180f) < 55f || (Vector3.Angle(Vector2.up, leftWallHit.normal) % 180f) > 125f))
         {
             leftWall = false;
         } 

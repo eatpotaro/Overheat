@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using System.Diagnostics;
 
 public class TeleporterEnemy : Enemy
 {
@@ -73,7 +72,7 @@ public class TeleporterEnemy : Enemy
         //if far away, move to player
         if(Vector3.Distance(target, transform.position) > 20f)
         {
-            rb.linearVelocity = direction * speed;
+            rb.AddForce(direction * speed);
         }
         else if(canTeleport)
         {
@@ -89,7 +88,7 @@ public class TeleporterEnemy : Enemy
         Instantiate(teleportVFX, transform.position, Quaternion.identity);
 
         //telport if too close
-        Vector3 newpos = transform.position + new Vector3(Random.Range(-10f, 10f), Random.Range(-10f, 10f), Random.Range(-10f, 10f));
+        Vector3 newpos = transform.position + new Vector3(Random.Range(-5f, 5f), Random.Range(-5f, 5f), Random.Range(-5f, 5f));
         Vector3 newDirec = (target - newpos).normalized;
 
         RaycastHit hit;
@@ -120,18 +119,10 @@ public class TeleporterEnemy : Enemy
                     return;
                 }
             }
-
-            if(hit2.transform.gameObject != enemyManager.player.gameObject)
-            {
-                rb.linearVelocity = Vector3.zero;
-                newpos = transform.position;
-            }
-            else
-            {
-                transform.position = newpos;
-                canTeleport = false;
-                Invoke(nameof(ResetTeleport), 2f);
-            }
+            
+            transform.position = newpos;
+            canTeleport = false;
+            Invoke(nameof(ResetTeleport), 2f);
         }
     }
     void Wakup()

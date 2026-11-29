@@ -39,7 +39,7 @@ public class CameraEffects : MonoBehaviour
         if(!heat.IsThreeQuarts())
         {
             volume.profile.TryGet<Vignette>(out vg);
-            vg.intensity.value = Mathf.Lerp(0.2f, 0.35f, (heat.heat - (3 * heat.maxHeat / 4)) / (heat.maxHeat / 4) );
+            vg.intensity.value = Mathf.Lerp(0.3f, 0.5f, (heat.heat - (3 * heat.maxHeat / 4)) / (heat.maxHeat / 4) );
         }
         else if(!heat.IsHalf())
         {

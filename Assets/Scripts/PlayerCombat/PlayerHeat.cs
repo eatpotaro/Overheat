@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class PlayerHeat : MonoBehaviour
 {
@@ -17,6 +18,7 @@ public class PlayerHeat : MonoBehaviour
     public bool isDead = false;
     public MonoBehaviour[] behavioursToDisableOnDeath;
     public Transform deathVFX;
+    public TMP_Text heatText;
 
     void Start()
     {
@@ -54,6 +56,24 @@ public class PlayerHeat : MonoBehaviour
         heat -= heatLossRate * pm.PlayerRB.linearVelocity.magnitude;
 
         prevState = pm.state;
+
+        //update UI
+        if(IsTemp(1, 3))
+        {
+            heatText.text = $"HEAT: LOW";
+        }
+        else if(IsHalf())
+        {
+            heatText.text = $"HEAT: NORMAL";
+        }
+        else if(IsThreeQuarts())
+        {
+            heatText.text = $"HEAT: HIGH";
+        }
+        else
+        {
+            heatText.text = $"HEAT: ABNORMAL";
+        }
     }
 
     public void KillPlayer()
@@ -70,6 +90,10 @@ public class PlayerHeat : MonoBehaviour
         pm.PlayerRB.linearVelocity = Vector3.Scale(pm.PlayerRB.linearVelocity, new Vector3(0.9f, 1f, 0.9f));
     }
 
+    public bool IsTemp(int num, int div)
+    {
+        return heat < (maxHeat * num) / div;
+    }
     public bool IsHalf()
     {
         return heat < (maxHeat / 2);
@@ -82,6 +106,6 @@ public class PlayerHeat : MonoBehaviour
 
     public bool IsNinety()
     {
-        return heat < ((maxHeat * 3) / 4);
+        return heat < ((maxHeat * 9) / 10);
     }
 }

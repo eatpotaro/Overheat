@@ -11,6 +11,7 @@ public class Fist : Weapon
     public float range;
     public float force;
     List<Projectile> hitProjectiles = new List<Projectile>();
+    List<Interactable> interacted = new List<Interactable>();
     public Transform explosionPoint;
     public Transform deflectionPoint;
 
@@ -19,8 +20,6 @@ public class Fist : Weapon
         //assign punch action
         punchAction = InputSystem.actions.FindAction("Punch");
         punchAction.performed += CallPunch;
-
-        base.Start();
     }
 
     void OnDisable()
@@ -53,6 +52,18 @@ public class Fist : Weapon
 
                     hitProjectiles.Add(p);
                     p.Deflect();
+                }
+
+                Interactable i;
+                if(c.TryGetComponent<Interactable>(out i))
+                {
+                    if(interacted.Contains(i))
+                    {
+                        continue;
+                    }
+
+                    interacted.Add(i);
+                    i.Interact();
                 }
             }
         }
@@ -96,5 +107,6 @@ public class Fist : Weapon
     {
         isDeflectActive = false;
         hitProjectiles = new List<Projectile>();
+        interacted = new List<Interactable>();
     }
 }

@@ -12,6 +12,8 @@ public class OrbAttract : Projectile
     [Header("Shooting")]
     public HitscanTracer hitscanTracer;
 
+    public Transform deathVFX;
+
     void Start()
     {
         //expire after fuze runs out
@@ -69,6 +71,9 @@ public class OrbAttract : Projectile
     {
         //explode
         ExplosionToEnemy(transform.position, range, damage * 10, attractForce * 25f);
+
+        //spawn death vfx
+        Instantiate(deathVFX, transform.position, Quaternion.identity);
 
         //destroy parent
         Destroy(transform.parent.gameObject);

@@ -7,6 +7,12 @@ public class EnemyManager : MonoBehaviour
     public List<Enemy> EnemyValues;
     public Rigidbody player;
     public PlayerHeat playerHeat;
+    public int startingEnemy;
+    
+    void Start()
+    {
+        startingEnemy = EnemyObjects.Count;
+    }
 
     public bool GetEnemyFromObject(Transform trans, out Enemy e)
     {

@@ -18,7 +18,6 @@ public class CharacterSheetLoader : Editor
 
             foreach(Enemy e in objects)
             {
-                Debug.Log("ds");
                 e.enemyManager = reference;
             }
         }

@@ -106,7 +106,7 @@ Rigidbody:
   m_GameObject: {fileID: 320704658760533160}
   serializedVersion: 5
   m_Mass: 1
-  m_LinearDamping: 0
+  m_LinearDamping: 0.8
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -167,9 +167,9 @@ MonoBehaviour:
     m_Bits: 255
   damageVFX: {fileID: 9000463372865657830, guid: 013b3cebe72b892408d47b01cca22618, type: 3}
   deathVFX: {fileID: 9000463372865657830, guid: 8ba43005c40802045aae0e65e755a917, type: 3}
-  awake: 0
+  isAwake: 0
   attackrate: 1
-  speed: 2
+  speed: 4
   projectile: {fileID: 7965006435122429953, guid: 0b0ce4c7f028d034a8790dfde0028487, type: 3}
   teleportVFX: {fileID: 1647420416307862002, guid: 6a56d784569cdc048bd78be3ad2f5360, type: 3}
 --- !u!1 &548598261833843240

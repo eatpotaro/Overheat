@@ -21,7 +21,7 @@ public class SlimeEnemy : Enemy
         Vector3 direction = Vector3.Scale((target - transform.position).normalized, new Vector3(1f, 0f, 1f));
 
         //if not looking at the player then return;
-        if(Vector3.Angle(Vector3.Scale(transform.forward, new Vector3(1f, 0f, 1f)).normalized, direction.normalized) > 60f && !isAwake)
+        if(Vector3.Angle(Vector3.Scale(-transform.forward, new Vector3(1f, 0f, 1f)).normalized, direction.normalized) > 60f && !isAwake)
         {
             return;
         }

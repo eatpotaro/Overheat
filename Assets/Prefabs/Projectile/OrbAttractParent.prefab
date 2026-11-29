@@ -116,6 +116,7 @@ MonoBehaviour:
   attractForce: 25
   range: 10
   hitscanTracer: {fileID: 1268950771054761582, guid: dd12cb705c6bf8144b476b2bd3aa3129, type: 3}
+  deathVFX: {fileID: 1647420416307862002, guid: db66ffcbdd2b6fc4ebc8513653801ed8, type: 3}
 --- !u!1 &5923486102610166071
 GameObject:
   m_ObjectHideFlags: 0

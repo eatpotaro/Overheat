@@ -2,15 +2,30 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using TMPro;
 
 public class GameMan : MonoBehaviour
 {
+    public static GameMan instance;
+
     public PlayerHeat heat;
     public InputAction resetAction;
     public EnemyManager enemyManager;
     public static List<int> unSavedKilledEnemyID = new List<int>();
     public static List<int> savedKilledEnemyID = new List<int>();
     private static bool killSavedEnemy = false;
+    public Image EndPanel;
+    public Vector3 endPanelHidden;
+    public Vector3 endPanelShown;
+    public Vector3 endPanelTarget;
+    public TMP_Text[] text = new TMP_Text[3];
+    public float startTime;
+
+    void Awake()
+    {
+        instance = this;
+    }
 
     void Start()
     {
@@ -35,6 +50,10 @@ public class GameMan : MonoBehaviour
                 enemyManager.Remove(index);
             }
         }
+
+        endPanelTarget = endPanelHidden;
+
+        startTime = Time.time;
     }
 
     void OnDisable()
@@ -76,5 +95,25 @@ public class GameMan : MonoBehaviour
         savedKilledEnemyID = new List<int>();
         unSavedKilledEnemyID = new List<int>();
         Application.Quit();
+    }
+
+    public void FinishMap()
+    {
+        text[0].text = $"Map finished: {SceneManager.GetActiveScene().name}";
+        text[1].text = $"Killed: {enemyManager.startingEnemy - enemyManager.EnemyObjects.Count} out of {enemyManager.startingEnemy}";
+        text[2].text = $"Time: {Time.time - startTime}";
+        endPanelTarget = endPanelShown;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+    public void LoadScene(int sceneNum)
+    {
+        SceneManager.LoadScene(sceneNum);
+    }
+
+    void Update()
+    {
+        EndPanel.rectTransform.localPosition = Vector3.Lerp(EndPanel.rectTransform.localPosition, endPanelTarget, 0.1f);
     }
 }
