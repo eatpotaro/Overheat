@@ -40,13 +40,13 @@ public class EnemyManager : MonoBehaviour
         EnemyObjects.RemoveAt(index);
         EnemyValues.RemoveAt(index);
 
-        GameMan.savedKilledEnemyID.Add(index);
+        GameMan.unSavedKilledEnemyID.Add(index);
     }    
     public void Remove(int index)
     {
         EnemyObjects.RemoveAt(index);
         EnemyValues.RemoveAt(index);
 
-        GameMan.savedKilledEnemyID.Add(index);
+        GameMan.unSavedKilledEnemyID.Add(index);
     }
 }

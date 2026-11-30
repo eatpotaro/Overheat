@@ -19,10 +19,12 @@ public class PlayerHeat : MonoBehaviour
     public MonoBehaviour[] behavioursToDisableOnDeath;
     public Transform deathVFX;
     public TMP_Text heatText;
+    public TMP_Text deathText;
 
     void Start()
     {
         heat = 0;
+        deathText.alpha = 0F;
     }
 
     public void Damage(float heatIncrease)
@@ -88,6 +90,8 @@ public class PlayerHeat : MonoBehaviour
 
         heat = 9999999f;
         pm.PlayerRB.linearVelocity = Vector3.Scale(pm.PlayerRB.linearVelocity, new Vector3(0.9f, 1f, 0.9f));
+
+        deathText.alpha = 255f;
     }
 
     public bool IsTemp(int num, int div)

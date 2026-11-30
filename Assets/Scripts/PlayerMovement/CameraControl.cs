@@ -51,7 +51,7 @@ public class CameraControl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        panel.position = Vector3.Lerp(panel.position, isPaused ? pausePos : defaultPos, 0.1f);
+        panel.localPosition = Vector3.Lerp(panel.localPosition, isPaused ? pausePos : defaultPos, 0.1f);
 
         if(Time.timeScale == 0)
         {

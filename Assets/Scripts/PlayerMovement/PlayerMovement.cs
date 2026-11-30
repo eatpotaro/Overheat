@@ -100,7 +100,19 @@ public class PlayerMovement : MonoBehaviour
     void CheckFloor()
     {
         //check if grounded
-        isGrounded = Physics.CheckSphere(GroundedCastPos.position, GROUND_SPHERE_RANGE, GroundLayer);
+        bool tempOnGround = Physics.CheckSphere(GroundedCastPos.position, GROUND_SPHERE_RANGE, GroundLayer);
+        if(tempOnGround)
+        {
+            isGrounded = true;
+            CancelInvoke(nameof(NotGround));
+            return;
+        }
+        Invoke(nameof(NotGround), 0.15f);
+    }
+
+    void NotGround()
+    {
+        isGrounded = false;
     }
 
     void CheckWall()

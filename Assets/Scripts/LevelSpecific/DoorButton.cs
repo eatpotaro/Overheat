@@ -7,14 +7,20 @@ public class DoorButton : Interactable
     public List<Vector3> endPositions;
     public float speed;
     private bool isOpen;
-
+    public MeshRenderer rend;
+    public Color target;
+    public Color pressedColour;
+    public Color normalColour;
 
     void Start()
     {
         isMultipress = false;
+        rend = transform.GetComponent<MeshRenderer>();
     }
     void FixedUpdate()
     {
+        rend.material.color = Color.Lerp(rend.material.color, target, 0.1f);
+
         if(!isOpen)
         {
             return;
@@ -28,5 +34,6 @@ public class DoorButton : Interactable
     protected override void Action()
     {
         isOpen = true;
+        target = pressedColour;
     }
 }
