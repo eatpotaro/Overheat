@@ -72,12 +72,12 @@ public class SnakeEnemy : Enemy
             Wakup();
         }
     }
-    void Wakup()
+    protected override void Wakup(bool angry = false)
     {
-        isAwake = true;
+        base.Wakup();
 
-        Invoke(nameof(Attack), attackrate * Random.Range(1f, 2f));
-    }    
+        Invoke(nameof(Attack), attackrate * (angry ? 0 : Random.Range(1f, 2f)));
+    }
     
     void Attack()
     {

@@ -4963,6 +4963,17 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 1080
       objectReference: {fileID: 0}
+    - target: {fileID: 3411986442480099771, guid: 71cc807ca79186c438bd5c2d97f5e3da, type: 3}
+      propertyPath: 'texts.Array.data[5]'
+      value: '- Pick up the pistol by interacting with it\n- Select it with key 1\n-
+        Shoot primary with left click'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3411986442480099771, guid: 71cc807ca79186c438bd5c2d97f5e3da, type: 3}
+      propertyPath: 'texts.Array.data[6]'
+      value: '- Fire your secondary, a sticky bomb, with right click\n- Detonate
+        it early with right click to propel yoursel\n- All secondary fires increase
+        heat'
+      objectReference: {fileID: 0}
     - target: {fileID: 6101841743002490089, guid: 71cc807ca79186c438bd5c2d97f5e3da, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -7248,7 +7259,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 239b480d8894c324795802c001cf38b7, type: 2}
+  - {fileID: 2100000, guid: d76c5648e17802249bf81a0197a0acae, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -12052,7 +12063,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 239b480d8894c324795802c001cf38b7, type: 2}
+  - {fileID: 2100000, guid: d76c5648e17802249bf81a0197a0acae, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

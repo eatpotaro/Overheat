@@ -26,7 +26,10 @@ public class Enemy : MonoBehaviour
             return;
         }
 
-        isAwake = true;
+        if(!isAwake)
+        {
+            Wakup(true);
+        }
 
         health -= damage;
 
@@ -38,6 +41,11 @@ public class Enemy : MonoBehaviour
         {
             Kill();
         }
+    }
+
+    protected virtual void Wakup(bool angry = false)
+    {
+        isAwake = true;
     }
 
     void Update()

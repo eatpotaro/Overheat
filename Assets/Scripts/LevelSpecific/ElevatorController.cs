@@ -37,7 +37,7 @@ public class ElevatorController : MonoBehaviour
         }
 
         rb.MovePosition(rb.position + (Vector3.down * speed * Time.deltaTime));
-        speed = Mathf.Lerp(speed, baseSpeed, 0.001f * Time.deltaTime);
+        speed = Mathf.Lerp(speed, baseSpeed, 0.05f * Time.deltaTime);
     }
 
     public void StartOrIncreaseSpeed()
@@ -47,7 +47,16 @@ public class ElevatorController : MonoBehaviour
             return;       
         }
 
-        speed += speedIncrease;
+        if(!moving)
+        {
+            speed = baseSpeed;
+        }
+        else
+        {    
+            speed += speedIncrease;
+        }
+
         moving = true;
+
     }
 }

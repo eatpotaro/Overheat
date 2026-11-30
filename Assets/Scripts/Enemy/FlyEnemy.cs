@@ -55,17 +55,6 @@ public class FlyEnemy : Enemy
 
     void Movement()
     {        
-        //send a ray from enemy to player. if not the player, then dont move
-        RaycastHit hit;
-        if(Physics.Raycast(transform.position, direction, out hit, 1000f, notEnemy))
-        {
-            if(hit.transform.gameObject != enemyManager.player.gameObject)
-            {
-                rb.linearVelocity = Vector3.zero;
-                return;
-            }
-        }
-
         //if far away, move to player
         if(Vector3.Distance(target, transform.position) > 20f)
         {
@@ -76,11 +65,11 @@ public class FlyEnemy : Enemy
         transform.right = direction;
     }
 
-    void Wakup()
+    protected override void Wakup(bool angry = false)
     {
-        isAwake = true;
+        base.Wakup();
 
-        Invoke(nameof(Attack), attackrate * Random.Range(1f, 2f));
+        Invoke(nameof(Attack), attackrate * (angry ? 0 : Random.Range(1f, 2f)));
     }
 
     void Attack()

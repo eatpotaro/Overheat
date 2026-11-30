@@ -99,9 +99,9 @@ public class GameMan : MonoBehaviour
 
     public void FinishMap()
     {
-        text[0].text = $"Map finished: {SceneManager.GetActiveScene().name}";
+        text[0].text = $"Map: {SceneManager.GetActiveScene().name}";
         text[1].text = $"Killed: {enemyManager.startingEnemy - enemyManager.EnemyObjects.Count} out of {enemyManager.startingEnemy}";
-        text[2].text = $"Time: {Time.time - startTime}";
+        text[2].text = $"Time: {Time.time - startTime}s";
         endPanelTarget = endPanelShown;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
