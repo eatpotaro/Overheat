@@ -12586,7 +12586,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1852887673}
   m_Father: {fileID: 1693424774}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &628323905
@@ -15004,7 +15005,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5596925786788092725}
-  - {fileID: 1852887673}
   m_Father: {fileID: 1693424774}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1055105234
@@ -15020,10 +15020,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   endPosition: {x: -44, y: -234, z: 0}
-  speed: 1
-  speedIncrease: 1
-  baseSpeed: 1
-  maxSpeed: 3.5
+  speed: 1.1
+  speedIncrease: 1.1
+  baseSpeed: 1.1
+  maxSpeed: 4
   rb: {fileID: 1055105235}
 --- !u!54 &1055105235
 Rigidbody:
@@ -21764,13 +21764,13 @@ Transform:
   m_GameObject: {fileID: 1852887672}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -27.826084, y: -81.16, z: 8.928572}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -76, y: -157.66, z: 10}
+  m_LocalScale: {x: 1.15, y: 1, z: 1.12}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1247877967}
   - {fileID: 1367797800}
-  m_Father: {fileID: 1055105233}
+  m_Father: {fileID: 480130492}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1879035894
 GameObject:
@@ -37647,7 +37647,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 4
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -38070,8 +38070,8 @@ MonoBehaviour:
   inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   isPaused: 0
   panel: {fileID: 4775395796590213346}
-  defaultPos: {x: 960, y: 2160, z: 0}
-  pausePos: {x: 960, y: 1080, z: 0}
+  defaultPos: {x: 0, y: 1080, z: 0}
+  pausePos: {x: 0, y: 0, z: 0}
 --- !u!114 &4450408852502909352
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38550,7 +38550,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8575144878308820179}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -0.00000002132583}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -38560,11 +38560,11 @@ RectTransform:
   - {fileID: 1290507272150939980}
   m_Father: {fileID: 8760177916326639900}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: 948.1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -0.00012207029, y: 1080}
   m_SizeDelta: {x: 1920, y: 1080}
-  m_Pivot: {x: 0.5, y: 1}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4778565938537308987
 GameObject:
   m_ObjectHideFlags: 0

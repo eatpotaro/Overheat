@@ -94,7 +94,7 @@ public class GameMan : MonoBehaviour
         //todo rewrite to make it just exit to main menu
         savedKilledEnemyID = new List<int>();
         unSavedKilledEnemyID = new List<int>();
-        Application.Quit();
+        SceneManager.LoadScene(0);
     }
 
     public void FinishMap()

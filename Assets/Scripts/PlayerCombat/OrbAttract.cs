@@ -39,7 +39,10 @@ public class OrbAttract : Projectile
         foreach(Enemy e in enemiesInRange)
         {
             e.rb.AddForce((transform.position - e.transform.position).normalized * attractForce, ForceMode.Force);
-            e.Damage(1);
+            if((int)Random.Range(0, 50f) == 3)
+            {
+                e.Damage(10);
+            }
         }
 
         //increase size

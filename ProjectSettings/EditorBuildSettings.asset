@@ -5,17 +5,23 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: Assets/Scenes/TestScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 0
-    path: Assets/Scenes/Overheat.unity
-    guid: c0af7f5ae76234440906b5b3753fcea8
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 74f75cd4cba319c45a9c9ea77bad8b37
+  - enabled: 1
+    path: Assets/Scenes/Overworld.unity
+    guid: 6ea4df30c74d61a4ca3101158d794963
+  - enabled: 1
+    path: Assets/Scenes/Facility.unity
+    guid: 57631bd0a1f38994b8cf182411de059d
   - enabled: 1
     path: Assets/Scenes/Elevator.unity
     guid: 81dcd34b8cbd24b44b238265b92643b5
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/To The Surface.unity
     guid: 4623ae8c9b022c2419e73ae697b82f4e
+  - enabled: 1
+    path: Assets/Scenes/Overheat.unity
+    guid: c0af7f5ae76234440906b5b3753fcea8
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
