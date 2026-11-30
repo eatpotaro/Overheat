@@ -2895,7 +2895,7 @@ MonoBehaviour:
   primaryDamage: 35
   secondaryDamage: 0
   heat: {fileID: 0}
-  range: 5
+  range: 2.4
   force: 800
   explosionPoint: {fileID: 2325124049342745930}
   deflectionPoint: {fileID: 6058490694506979962}

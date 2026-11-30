@@ -10,5 +10,12 @@ public class DeathFloor : MonoBehaviour
         {
             h.Damage(h.maxHeat + 1);
         }
+
+        Enemy e;
+
+        if(c.transform.TryGetComponent<Enemy>(out e))
+        {
+            e.Damage(229292992);
+        }
     }
 }

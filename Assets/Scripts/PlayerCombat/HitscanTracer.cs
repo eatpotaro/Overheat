@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using NUnit.Framework.Constraints;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class HitscanTracer : MonoBehaviour
@@ -8,8 +9,23 @@ public class HitscanTracer : MonoBehaviour
     public bool hitSomething;
     public Vector3 target;
 
+    public static HitscanTracer isSound;
+
     void Start()
     {
+        if(isSound == null)
+        {
+            isSound = this;
+        }
+        if(isSound == this)
+        {
+            AudioSource a;
+            if(transform.TryGetComponent<AudioSource>(out a))
+            {
+                a.Play();
+                Invoke(nameof(AllowSound), 0.2f);
+            }
+        }
         Invoke(nameof(Expire), 3f);
         transform.position = transform.position - transform.forward * speed;
     }
@@ -26,6 +42,11 @@ public class HitscanTracer : MonoBehaviour
         {
             transform.position += transform.forward * speed;
         }
+    }
+
+    void AllowSound()
+    {
+        isSound = null;        
     }
 
     void Expire()

@@ -44,6 +44,8 @@ public class PlayerHeat : MonoBehaviour
         if(heat >= maxHeat)
         {
             KillPlayer();
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
         }
 
         if(pm.state == PlayerMovement.MoveState.Dashing)
@@ -91,7 +93,14 @@ public class PlayerHeat : MonoBehaviour
         heat = 9999999f;
         pm.PlayerRB.linearVelocity = Vector3.Scale(pm.PlayerRB.linearVelocity, new Vector3(0.9f, 1f, 0.9f));
 
-        deathText.alpha = 255f;
+        if(GameMan.instance.endPanelTarget == GameMan.instance.endPanelShown)
+        {
+            deathText.alpha = 0f;
+        }
+        else
+        {
+            deathText.alpha = 255f;
+        }
     }
 
     public bool IsTemp(int num, int div)
