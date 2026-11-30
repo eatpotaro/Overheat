@@ -27,7 +27,7 @@ public class Pistol : Weapon
         Enemy hitEnemy;
         if(enemyManager.GetEnemyFromObject(hit.transform, out hitEnemy))
         {
-            hitEnemy.Damage(primaryDamage);
+            hitEnemy.Damage(primaryDamage * 2);
         }
 
         CreateTracer(tracer, hit, didHit);

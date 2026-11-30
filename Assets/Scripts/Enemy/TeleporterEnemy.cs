@@ -59,12 +59,14 @@ public class TeleporterEnemy : Enemy
     void Movement()
     {     
         //if far away, move to player
-        if(Vector3.Distance(target, transform.position) > 20f)
+        if(Vector3.Distance(target, transform.position) < 10f)
         {
             rb.AddForce(direction * speed);
         }
         else if(canTeleport)
         {
+            //calculate direction and target position
+            target = enemyManager.player.transform.position;
             Teleport();
         }
 
@@ -73,46 +75,45 @@ public class TeleporterEnemy : Enemy
     }
     void Teleport()
     {
-        //spawn teleport vfx
-        Instantiate(teleportVFX, transform.position, Quaternion.identity);
 
         //telport if too close
-        Vector3 newpos = transform.position + new Vector3(Random.Range(-5f, 5f), Random.Range(-5f, 5f), Random.Range(-5f, 5f));
+        Vector3 newpos = target + new Vector3(Random.Range(-10f, 10f), Random.Range(-10f, 10f), Random.Range(-10f, 10f));
         Vector3 newDirec = (target - newpos).normalized;
+        Debug.DrawLine(newpos, newpos + Vector3.up, Color.red, 0.0001f);
+        Debug.DrawLine(newpos, newpos + newDirec, Color.blue, 0.0001f);
 
         RaycastHit hit;
-        RaycastHit hit2;
-
-        //if looking at player
-        if(Physics.Raycast(transform.position, direction, out hit2, 1000f, notEnemy))
+        //prevent teleporting into the floor
+        //send ray from new point to target
+        if(Physics.Raycast(newpos, newDirec, out hit, 1000f))
         {
-            //prevent teleporting into the floor
-            //send ray from hit point to self
-            if(Physics.Raycast(newpos, newDirec, out hit , 1000f, notEnemy))
+            if(hit.transform.gameObject != enemyManager.player.gameObject)
             {
-                //if doesnt hit player dont teleport
-                if(hit.transform.gameObject != enemyManager.player.gameObject)
-                {
-                    rb.linearVelocity = Vector3.zero;
-                    newpos = transform.position;
-                    return;
-                }
-            }            
-            if(Physics.Raycast(hit.point, -newDirec, out hit , 1000f))
-            {
-                //if doesnt hit self dont teleport
-                if(hit.transform.gameObject != gameObject)
-                {
-                    rb.linearVelocity = Vector3.zero;
-                    newpos = transform.position;
-                    return;
-                }
+                return;
             }
-            
-            transform.position = newpos;
-            canTeleport = false;
-            Invoke(nameof(ResetTeleport), 2f);
         }
+        else
+        {
+            return;
+        }
+
+        RaycastHit hit2;
+        //prevent teleporting into the floor
+        //send ray from new point to target
+        if(Physics.Raycast(hit.point, -newDirec, out hit2, hit.distance))
+        {
+            return;
+        }
+
+        for(float i = 0; i <= 10; i++)
+        {
+            //spawn teleport vfx
+            Instantiate(teleportVFX, Vector3.Lerp(transform.position, newpos, i/10), Quaternion.identity);            
+        }
+            
+        transform.position = newpos;
+        canTeleport = false;
+        Invoke(nameof(ResetTeleport), 2f);
     }
     protected override void Wakup(bool angry = false)
     {

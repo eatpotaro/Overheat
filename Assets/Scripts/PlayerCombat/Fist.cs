@@ -92,7 +92,7 @@ public class Fist : Weapon
         Recoil(recoilForce, primaryCooldown);
         Invoke(nameof(EndDeflect), primaryCooldown / 3f);
 
-        ExplosionToEnemy(explosionPoint.position, range, primaryDamage, force);
+        ExplosionToEnemy(explosionPoint.position, range, primaryDamage * 2, force);
         
         //for timing and such
         base.Primary();

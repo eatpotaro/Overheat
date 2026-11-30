@@ -50,9 +50,9 @@ public class PlayerHeat : MonoBehaviour
         {
             if(prevState != pm.state)
             {
-                heat += dashFlatGain;
+                heat += dashFlatGain * 0.8f;
             }
-            heat += dashHeatGainRate;
+            heat += dashHeatGainRate * 0.5f;
         }
 
         heat -= heatLossRate * pm.PlayerRB.linearVelocity.magnitude;

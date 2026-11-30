@@ -38,10 +38,10 @@ public class OrbAttract : Projectile
         List<Enemy> enemiesInRange = GetEnemyInRange(transform.position, range);
         foreach(Enemy e in enemiesInRange)
         {
-            e.rb.AddForce((transform.position - e.transform.position).normalized * attractForce, ForceMode.Force);
-            if((int)Random.Range(0, 50f) == 3)
+            e.rb.AddForce((transform.position - e.transform.position).normalized * attractForce / 4f, ForceMode.Force);
+            if((int)Random.Range(0, 100f) == 3)
             {
-                e.Damage(10);
+                e.Damage(7);
             }
         }
 

@@ -2526,12 +2526,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3411986442480099771, guid: 71cc807ca79186c438bd5c2d97f5e3da, type: 3}
       propertyPath: 'texts.Array.data[2]'
-      value: '- The next weapon is the Ballista\n- Select it with Key 3'
+      value: '- The next weapon is the Ballista\n- Select it with Key 3\n Remember
+        different weapons are better in different situations'
       objectReference: {fileID: 0}
     - target: {fileID: 3411986442480099771, guid: 71cc807ca79186c438bd5c2d97f5e3da, type: 3}
       propertyPath: 'texts.Array.data[3]'
       value: '- Its primary fire is a single strong shot that pulls enemies\n- Its
-        secondary is an orb that attracts and damages nearbyenemies'
+        secondary is an orb that attracts and damages nearby enemies'
       objectReference: {fileID: 0}
     - target: {fileID: 3411986442480099771, guid: 71cc807ca79186c438bd5c2d97f5e3da, type: 3}
       propertyPath: 'texts.Array.data[4]'
@@ -2627,8 +2628,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7589146538238989315, guid: 71cc807ca79186c438bd5c2d97f5e3da, type: 3}
       propertyPath: m_text
-      value: '- The shotgun fires a burst of bullets that excel in short range combat\n-
-        Swap between weapons with numbers 1 and 2'
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7650796059062556761, guid: 71cc807ca79186c438bd5c2d97f5e3da, type: 3}
       propertyPath: m_Layer

@@ -15020,10 +15020,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   endPosition: {x: -44, y: -234, z: 0}
-  speed: 0
-  speedIncrease: 0.5
-  baseSpeed: 2
-  maxSpeed: 3
+  speed: 10
+  speedIncrease: 3
+  baseSpeed: 10
+  maxSpeed: 14
   rb: {fileID: 1055105235}
 --- !u!54 &1055105235
 Rigidbody:
